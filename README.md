@@ -18,7 +18,6 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 | Part | State |
 |---|---|
 | Printed parts in [`print/`](print/) | Designed, not test-printed |
-| Runout sensor mount on the filament guide | Needs the sensor's measurements |
 | Respooler firmware changes | Not started: [`firmware/respooler/`](firmware/respooler/) is the original |
 | Touchscreen firmware changes | Not started: [`firmware/touchscreen/`](firmware/touchscreen/) is the original |
 

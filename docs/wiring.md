@@ -30,7 +30,7 @@ Unplug the PD power before you connect USB to flash either ESP32.
 | D26 | Servo signal, through 330 ohm |
 | D19 | LED stick IN, through 330 ohm |
 | D25 | Button, other side to GND |
-| D33 | Filament switch, other side to GND |
+| D33 | Runout sensor signal. Its power goes to 3V3, **not 5 V**, and its ground to GND |
 | D32 | MOSFET gate through 1 kohm, with 10 kohm from gate to GND |
 
 ## TMC2209: Watterott SilentStepStick v2
