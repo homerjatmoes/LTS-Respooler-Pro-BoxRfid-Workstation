@@ -3,6 +3,14 @@
 > Untested. The ESP32 pins are those of the LTS Driver Board V1.1 schematic, so the original firmware runs without changes.
 > All grounds connect together. Never plug or unplug the motor while it has power.
 
+All sheets in one file for printing: [wiring-and-layout.pdf](wiring-and-layout.pdf). The perfboard is on its [own page](board.md).
+
+![Power wiring](wiring-1-power.png)
+
+![Signal wiring](wiring-2-signals.png)
+
+![Where everything sits](wiring-3-layout.png)
+
 ## Power
 
 Set the PD board to 12 V before connecting anything: **S1 on, S2 off, S3 on**. Check the voltage with a meter.

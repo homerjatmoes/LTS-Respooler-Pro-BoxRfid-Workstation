@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1150" width="1600" height="1150" font-family="Inter, Arial, sans-serif"><rect width="1600" height="1150" fill="#fff"/>
+<text x="40" y="52" font-size="30" fill="#1a1a1a" text-anchor="start" font-weight="600">1. Power</text>
+<text x="40" y="82" font-size="17" fill="#555" text-anchor="start" font-weight="400">Every GND symbol joins the same ground. Set the PD board to 12 V (S1 on, S2 off, S3 on) and check it with a meter before connecting anything else.</text>
+<rect x="40" y="105" width="26" height="18" rx="4" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="74" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the case</text>
+<rect x="180" y="105" width="26" height="18" rx="4" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="214" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the console</text>
+<rect x="340" y="105" width="26" height="18" rx="4" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="374" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">On the filament guide</text>
+<rect x="540" y="105" width="26" height="18" rx="4" fill="#f1f1f1" stroke="#888" stroke-width="2"/>
+<text x="574" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Outside</text>
+<polyline points="830,116 864,116" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<text x="872" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">12 V</text>
+<polyline points="970,116 1004,116" fill="none" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round"/>
+<text x="1012" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">5 V</text>
+<polyline points="1110,116 1144,116" fill="none" stroke="#8e24aa" stroke-width="5" stroke-linejoin="round"/>
+<text x="1152" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">3.3 V</text>
+<polyline points="1250,116 1284,116" fill="none" stroke="#37474f" stroke-width="5" stroke-linejoin="round"/>
+<text x="1292" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Ground</text>
+<rect x="40" y="190" width="170" height="90" rx="8" fill="#f1f1f1" stroke="#888" stroke-width="2"/>
+<text x="125.0" y="231.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PinePower</text>
+<text x="125.0" y="252.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">USB-C port</text>
+<rect x="270" y="190" width="180" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="360.0" y="231.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PD board</text>
+<text x="360.0" y="252.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">12 V, 3 A</text>
+<polyline points="210,235 270,235" fill="none" stroke="#777" stroke-width="6" stroke-linejoin="round"/>
+<text x="240" y="225" font-size="12.5" fill="#555" text-anchor="middle" font-weight="400">USB-C</text>
+<polyline points="360,280 360,294" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="347,294 373,294" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="352,299 368,299" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="357,304 363,304" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="378" y="307" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<text x="330" y="340" font-size="13" fill="#555" text-anchor="start" font-weight="400">GND skips the switch</text>
+<rect x="510" y="190" width="170" height="90" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="595.0" y="231.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Power switch</text>
+<text x="595.0" y="252.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">round, on-off</text>
+<polyline points="450,235 510,235" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="680,235 760,235" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<text x="480" y="180" font-size="12.5" fill="#555" text-anchor="middle" font-weight="400">18-20 AWG</text>
+<polyline points="760,190 760,930" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<rect x="739.32" y="166" width="41.36" height="20" fill="#fff"/>
+<text x="760" y="180" font-size="14" fill="#c62828" text-anchor="middle" font-weight="600">12 V</text>
+<polyline points="760,235 900,235" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="760" cy="235" r="6" fill="#c62828"/>
+<circle cx="835" cy="235" r="6" fill="#c62828"/>
+<rect x="900" y="190" width="210" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="1005.0" y="221.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">TMC2209</text>
+<text x="1005.0" y="242.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">VM: 12 V</text>
+<text x="1005.0" y="263.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">VIO: 3.3 V</text>
+<polyline points="1080,280 1080,294" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1067,294 1093,294" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1072,299 1088,299" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1077,304 1083,304" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1098" y="307" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<polyline points="835,235 835,268" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="819,268 851,268" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="819,276 851,276" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="835,278 835,292" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="822,292 848,292" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="827,297 843,297" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="832,302 838,302" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="781" y="330" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="400">100 µF, 25 V</text>
+<text x="781" y="347" font-size="12.5" fill="#555" text-anchor="start" font-weight="400">close to VM</text>
+<rect x="1300" y="190" width="210" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="1405.0" y="231.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">NEMA17 motor</text>
+<text x="1405.0" y="252.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">2 coils</text>
+<polyline points="1110,220 1300,220" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1110,250 1300,250" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1205" y="210" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="600">M1A, M1B</text>
+<text x="1205" y="270" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="600">M2A, M2B</text>
+<polyline points="760,445 900,445" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="760" cy="445" r="6" fill="#c62828"/>
+<rect x="900" y="400" width="170" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="985.0" y="441.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Buck 1</text>
+<text x="985.0" y="462.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">12 V to 5 V</text>
+<polyline points="985,490 985,504" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="972,504 998,504" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="977,509 993,509" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="982,514 988,514" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1003" y="517" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<polyline points="1070,445 1170,445" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1093.4" y="422" width="49.2" height="20" fill="#fff"/>
+<text x="1118" y="436" font-size="14" fill="#ef6c00" text-anchor="middle" font-weight="600">5 V A</text>
+<polyline points="1170,400 1170,505" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="1170" cy="445" r="6" fill="#ef6c00"/>
+<polyline points="1170,400 1300,400" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1300" y="370" width="210" height="66" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="1405.0" y="399.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">ESP32 DevKit</text>
+<text x="1405.0" y="420.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">VIN</text>
+<polyline points="1170,505 1300,505" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1300" y="472" width="210" height="66" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1405.0" y="501.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Light bar</text>
+<text x="1405.0" y="522.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">5 V</text>
+<polyline points="1405,538 1405,552" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1392,552 1418,552" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1397,557 1413,557" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1402,562 1408,562" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1080" y="475" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="400">100 µF across</text>
+<text x="1080" y="491" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="400">the output</text>
+<polyline points="1510,403 1545,403" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1545,403 1545,417" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1532,417 1558,417" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1537,422 1553,422" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1542,427 1548,427" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1432" y="562" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="400">100 nF across it</text>
+<polyline points="760,665 900,665" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="760" cy="665" r="6" fill="#c62828"/>
+<rect x="900" y="620" width="170" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="985.0" y="661.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Buck 2</text>
+<text x="985.0" y="682.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">12 V to 5 V</text>
+<polyline points="985,710 985,724" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="972,724 998,724" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="977,729 993,729" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="982,734 988,734" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1003" y="737" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<polyline points="1070,665 1170,665" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1093.4" y="642" width="49.2" height="20" fill="#fff"/>
+<text x="1118" y="656" font-size="14" fill="#ef6c00" text-anchor="middle" font-weight="600">5 V B</text>
+<polyline points="1170,620 1170,725" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="1170" cy="665" r="6" fill="#ef6c00"/>
+<polyline points="1170,620 1300,620" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1300" y="588" width="210" height="66" rx="8" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="1405.0" y="617.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Servo</text>
+<text x="1405.0" y="638.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">red wire</text>
+<polyline points="1510,621 1545,621" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1545,621 1545,635" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1532,635 1558,635" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1537,640 1553,640" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1542,645 1548,645" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1300" y="672" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="400">100 µF and 100 nF, red to brown, at the servo</text>
+<polyline points="1170,725 1300,725" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1300" y="692" width="210" height="66" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="1405.0" y="721.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Fan, 5 V</text>
+<text x="1405.0" y="742.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">red wire, diode stripe</text>
+<text x="1300" y="776" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="400">black wire goes to the MOSFET (sheet 2)</text>
+<polyline points="760,895 900,895" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="760" cy="895" r="6" fill="#c62828"/>
+<rect x="900" y="850" width="170" height="90" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="985.0" y="891.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Buck 3</text>
+<text x="985.0" y="912.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">12 V to 5 V</text>
+<polyline points="985,940 985,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="972,954 998,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="977,959 993,959" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="982,964 988,964" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1003" y="967" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<polyline points="1070,895 1170,895" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1093.4" y="872" width="49.2" height="20" fill="#fff"/>
+<text x="1118" y="886" font-size="14" fill="#ef6c00" text-anchor="middle" font-weight="600">5 V C</text>
+<polyline points="1170,895 1300,895" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1300" y="850" width="210" height="90" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1405.0" y="891.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Touchscreen</text>
+<text x="1405.0" y="912.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">P1: VIN</text>
+<polyline points="1405,940 1405,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1392,954 1418,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1397,959 1413,959" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1402,964 1408,964" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1423" y="967" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<rect x="40" y="480" width="210" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="145.0" y="521.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">ESP32 DevKit</text>
+<text x="145.0" y="542.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">3V3 pin (output)</text>
+<polyline points="250,525 330,525" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="330,455 330,665" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="330" cy="525" r="6" fill="#8e24aa"/>
+<circle cx="330" cy="560" r="6" fill="#8e24aa"/>
+<polyline points="330,455 390,455" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="390" y="420" width="190" height="70" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="485.0" y="451.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">TMC2209</text>
+<text x="485.0" y="472.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">VIO</text>
+<polyline points="330,560 390,560" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="390" y="525" width="190" height="70" rx="8" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="485.0" y="556.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Runout sensor</text>
+<text x="485.0" y="577.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">plus. Not 5 V</text>
+<polyline points="330,665 390,665" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="390" y="630" width="190" height="70" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="485.0" y="661.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">10 kΩ</text>
+<text x="485.0" y="682.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">pull-up on UART</text>
+<polyline points="580,560 620,560" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="620,560 620,574" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="607,574 633,574" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="612,579 628,579" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="617,584 623,584" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="40" y="850" width="210" height="90" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="145.0" y="891.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Touchscreen</text>
+<text x="145.0" y="912.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">CN1: 3.3 V</text>
+<polyline points="250,895 390,895" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="390" y="850" width="190" height="90" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="485.0" y="891.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PN532</text>
+<text x="485.0" y="912.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">VCC</text>
+<polyline points="485,940 485,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="472,954 498,954" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="477,959 493,959" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="482,964 488,964" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="503" y="967" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<rect x="40" y="1010" width="1520" height="112" rx="8" fill="#fff6f5" stroke="#c62828" stroke-width="1.6"/>
+<text x="60" y="1040" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="400">Keep 5 V A, B and C apart. Never join two buck outputs.</text>
+<text x="60" y="1070" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="400">Check each buck for about 5 V before connecting its load. Unplug the PD power before you plug USB into either ESP32.</text>
+<text x="60" y="1100" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="400">The power switch does not turn off the PD board, and a USB cable can still power either ESP32. Never plug or unplug the motor with power on.</text></svg>

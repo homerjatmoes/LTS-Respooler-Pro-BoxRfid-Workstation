@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1230" width="1600" height="1230" font-family="Inter, Arial, sans-serif"><rect width="1600" height="1230" fill="#fff"/>
+<text x="40" y="52" font-size="30" fill="#1a1a1a" text-anchor="start" font-weight="600">3. Where everything sits</text>
+<text x="40" y="82" font-size="17" fill="#555" text-anchor="start" font-weight="400">Seen from above, to scale, with the front at the bottom. Dashed parts are underneath something else. The upper frame isn’t drawn.</text>
+<rect x="40" y="105" width="26" height="18" rx="4" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="74" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the case</text>
+<rect x="180" y="105" width="26" height="18" rx="4" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="214" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the console</text>
+<rect x="340" y="105" width="26" height="18" rx="4" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="374" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">On the filament guide</text>
+<rect x="540" y="105" width="26" height="18" rx="4" fill="#f1f1f1" stroke="#888" stroke-width="2"/>
+<text x="574" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Outside</text>
+<rect x="310.97999999999996" y="192.78000000000003" width="678.0400000000001" height="475.7" rx="10" fill="#fbfbfb" stroke="#3b6ea5" stroke-width="3"/>
+<rect x="137.44999999999993" y="680.54" width="1025.1000000000001" height="373.86000000000007" rx="10" fill="#fbfbfb" stroke="#d9782d" stroke-width="3"/>
+<text x="310.97999999999996" y="184.78000000000003" font-size="17" fill="#3b6ea5" text-anchor="start" font-weight="600">Electronics case</text>
+<text x="1162.5500000000002" y="672.54" font-size="17" fill="#d9782d" text-anchor="end" font-weight="600">Console</text>
+<rect x="325.7" y="257.1" width="371.2" height="322.3" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="511.29999999999995" y="424.25" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600"></text>
+<rect x="332.4" y="259.1" width="345.1" height="187.6" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="504.95" y="348.90000000000003" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">ESP32 DevKit</text>
+<text x="504.95" y="369.90000000000003" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">PD board and buck 1 underneath</text>
+<rect x="332.4" y="448.7" width="117.2" height="82.4" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="391.0" y="495.9" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Buck 2</text>
+<rect x="459.7" y="472.8" width="136.0" height="101.8" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="527.7" y="529.7" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">TMC2209</text>
+<rect x="656.7" y="471.5" width="24.1" height="53.6" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="668.75" y="504.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600"></text>
+<polyline points="680.82,498.3 682.83,498.3" fill="none" stroke="#777" stroke-width="1" stroke-linejoin="round"/>
+<text x="669.43" y="455.41999999999996" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="400">MOSFET</text>
+<circle cx="627.22" cy="522.42" r="26.8" fill="#fff" stroke="#3b6ea5" stroke-width="2"/>
+<text x="627.22" y="527.42" font-size="12.5" fill="#1a1a1a" text-anchor="middle" font-weight="400">100 µF</text>
+<text x="328.4" y="605.5" font-size="13.5" fill="#444" text-anchor="start" font-weight="400">Perfboard, 55.4 x 48.1 mm.</text>
+<text x="328.4" y="624.2600000000001" font-size="13.5" fill="#444" text-anchor="start" font-weight="400">The fan is above it, in the lid.</text>
+<rect x="703.6" y="279.9" width="254.6" height="282.1" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="830.9" y="416.95" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">NEMA17 motor</text>
+<text x="830.9" y="437.95" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">shaft to the right</text>
+<rect x="297.58" y="322.76" width="30.150000000000002" height="60.300000000000004" rx="4" fill="#bbb" stroke="#222" stroke-width="1.6"/>
+<polyline points="297.58,337.5 254.7,304.0" fill="none" stroke="#777" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="297.58,367.65 254.7,391.1" fill="none" stroke="#777" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="250.68" y="308.0" font-size="14" fill="#1a1a1a" text-anchor="end" font-weight="600">FLASH port, upper</text>
+<text x="250.68" y="395.1" font-size="14" fill="#1a1a1a" text-anchor="end" font-weight="600">POWER port, lower</text>
+<rect x="117.4" y="759.6" width="156.8" height="127.3" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="195.8" y="829.25" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600"></text>
+<text x="107.29999999999995" y="819.25" font-size="14.5" fill="#1a1a1a" text-anchor="end" font-weight="600">Power</text>
+<text x="107.29999999999995" y="838.25" font-size="14.5" fill="#1a1a1a" text-anchor="end" font-weight="600">switch</text>
+<rect x="160.9" y="805.8" width="286.1" height="191.0" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="303.95000000000005" y="897.3" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PN532</text>
+<text x="303.95000000000005" y="918.3" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">behind the RFID artwork</text>
+<rect x="516.0" y="779.7" width="576.9" height="237.8" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="804.45" y="904.6" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600"></text>
+<text x="804.1" y="960.6" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Touchscreen</text>
+<rect x="658.0" y="812.5" width="117.9" height="82.4" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="716.95" y="859.7" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Buck 3</text>
+<rect x="197.8" y="1004.1" width="361.8" height="40.2" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="378.70000000000005" y="1030.2" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Light bar</text>
+<rect x="901.2" y="1027.6" width="207.7" height="46.9" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1005.0500000000001" y="1057.05" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600"></text>
+<text x="1005.1" y="1056.0500000000002" font-size="14.5" fill="#1a1a1a" text-anchor="middle" font-weight="600">Start/pause</text>
+<rect x="690.2" y="659.1" width="107.19999999999993" height="40.2" fill="#ffe082" stroke="#222" stroke-width="2"/>
+<text x="743.8" y="684.2" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="600">wires</text>
+<polyline points="797.4,679.2 1200,440" fill="none" stroke="#777" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1215" y="265" font-size="18" fill="#1a1a1a" text-anchor="start" font-weight="600">Wires through the opening</text>
+<polyline points="1215,298 1237,298" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="303" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">12 V to the power switch</text>
+<text x="1565" y="303" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">18-20 AWG</text>
+<polyline points="1215,328 1237,328" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="333" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">12 V back from the switch</text>
+<text x="1565" y="333" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">18-20 AWG</text>
+<polyline points="1215,358 1237,358" fill="none" stroke="#37474f" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="363" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">GND, main</text>
+<text x="1565" y="363" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">18-20 AWG</text>
+<polyline points="1215,388 1237,388" fill="none" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="393" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">5 V A to the light bar</text>
+<text x="1565" y="393" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">22-24 AWG</text>
+<polyline points="1215,418 1237,418" fill="none" stroke="#37474f" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="423" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">GND to the light bar</text>
+<text x="1565" y="423" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">22-24 AWG</text>
+<polyline points="1215,448 1237,448" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="453" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">D19, light bar data</text>
+<text x="1565" y="453" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">26-28 AWG</text>
+<polyline points="1215,478 1237,478" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="483" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">D25, start/pause</text>
+<text x="1565" y="483" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">26-28 AWG</text>
+<polyline points="1215,508 1237,508" fill="none" stroke="#37474f" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="513" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">GND, start/pause</text>
+<text x="1565" y="513" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">26-28 AWG</text>
+<polyline points="1215,538 1237,538" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="543" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">RX2 from the screen</text>
+<text x="1565" y="543" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">26-28 AWG</text>
+<polyline points="1215,568 1237,568" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+<text x="1247" y="573" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">TX2 to the screen</text>
+<text x="1565" y="573" font-size="13.5" fill="#555" text-anchor="end" font-weight="400">26-28 AWG</text>
+<text x="1215" y="628" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">Buck 3 takes its 12 V from the switched</text>
+<text x="1215" y="649" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">side of the power switch, inside the</text>
+<text x="1215" y="670" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">console. Its GND joins the main GND.</text>
+<text x="1215" y="1135" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">Light bar: solder the wires to its IN end,</text>
+<text x="1215" y="1156" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">on the left. Keep wires, screws and</text>
+<text x="1215" y="1177" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">buck 3 away from the back of the PN532.</text>
+<text x="40" y="1130" font-size="15" fill="#1a1a1a" text-anchor="start" font-weight="600">On the filament guide, above the case:</text>
+<text x="40" y="1153" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">servo and runout sensor. Leave enough slack in</text>
+<text x="40" y="1174" font-size="14.5" fill="#444" text-anchor="start" font-weight="400">their wires for the guide to slide 29.5 mm each way.</text>
+<text x="650.0" y="1215" font-size="16" fill="#777" text-anchor="middle" font-weight="600">FRONT</text></svg>

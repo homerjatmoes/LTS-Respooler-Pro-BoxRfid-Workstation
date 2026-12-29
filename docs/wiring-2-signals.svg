@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1190" width="1600" height="1190" font-family="Inter, Arial, sans-serif"><rect width="1600" height="1190" fill="#fff"/>
+<text x="40" y="52" font-size="30" fill="#1a1a1a" text-anchor="start" font-weight="600">2. Signals</text>
+<text x="40" y="82" font-size="17" fill="#555" text-anchor="start" font-weight="400">Power pins are on sheet 1. Resistors sit on the perfboard, close to the ESP32.</text>
+<rect x="40" y="105" width="26" height="18" rx="4" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="74" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the case</text>
+<rect x="180" y="105" width="26" height="18" rx="4" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="214" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">In the console</text>
+<rect x="340" y="105" width="26" height="18" rx="4" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="374" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">On the filament guide</text>
+<rect x="540" y="105" width="26" height="18" rx="4" fill="#f1f1f1" stroke="#888" stroke-width="2"/>
+<text x="574" y="120" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Outside</text>
+<polyline points="830,116 864,116" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round"/>
+<text x="872" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Signal</text>
+<polyline points="960,116 994,116" fill="none" stroke="#8e24aa" stroke-width="5" stroke-linejoin="round"/>
+<text x="1002" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">3.3 V</text>
+<polyline points="1090,116 1124,116" fill="none" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round"/>
+<text x="1132" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">5 V</text>
+<polyline points="1220,116 1254,116" fill="none" stroke="#37474f" stroke-width="5" stroke-linejoin="round"/>
+<text x="1262" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Ground</text>
+<polyline points="1350,116 1384,116" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+<text x="1392" y="121" font-size="14.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Motor</text>
+<rect x="660" y="170" width="230" height="920" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="775.0" y="205" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">ESP32 DevKit</text>
+<text x="775.0" y="226" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">30-pin</text>
+<rect x="120" y="250" width="230" height="470" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="235.0" y="290" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">TMC2209</text>
+<text x="235.0" y="311" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">SilentStepStick v2</text>
+<polyline points="350,350 660,350" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="674" y="355" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D13</text>
+<text x="338" y="355" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">EN</text>
+<polyline points="350,395 660,395" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="674" y="400" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D14</text>
+<text x="338" y="400" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">STEP</text>
+<polyline points="350,440 660,440" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="674" y="445" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D27</text>
+<text x="338" y="445" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">DIR</text>
+<polyline points="350,485 660,485" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="674" y="490" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D23</text>
+<text x="338" y="490" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">MS1</text>
+<polyline points="350,530 660,530" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="674" y="535" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D18</text>
+<text x="338" y="535" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">MS2</text>
+<text x="674" y="605" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D21</text>
+<text x="674" y="665" font-size="16" fill="#1a1a1a" text-anchor="start" font-weight="600">D22</text>
+<text x="338" y="605" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">UART</text>
+<polyline points="350,600 660,600" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="440" cy="600" r="6" fill="#1565c0"/>
+<circle cx="520" cy="600" r="6" fill="#1565c0"/>
+<polyline points="660,660 520,660 520,600" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="558.0" y="649.0" width="64" height="22" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="590" y="665" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="600">1 kΩ</text>
+<polyline points="440,600 440,725" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="431.0" y="637.0" width="18" height="46" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="456" y="665" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="600">10 kΩ</text>
+<text x="440" y="743" font-size="14" fill="#8e24aa" text-anchor="middle" font-weight="600">3V3</text>
+<text x="135" y="690" font-size="13.5" fill="#a33" text-anchor="start" font-weight="400">PDN, SPRD: leave open</text>
+<rect x="120" y="800" width="230" height="90" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="235.0" y="851.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">NEMA17 motor</text>
+<polyline points="150,720 150,800" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="134.5" y="753.5" width="31.000000000000004" height="18.5" fill="#fff"/>
+<text x="150" y="766" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="600">M1A</text>
+<polyline points="195,720 195,800" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="179.5" y="753.5" width="31.000000000000004" height="18.5" fill="#fff"/>
+<text x="195" y="766" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="600">M1B</text>
+<polyline points="275,720 275,800" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="259.5" y="753.5" width="31.000000000000004" height="18.5" fill="#fff"/>
+<text x="275" y="766" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="600">M2A</text>
+<polyline points="320,720 320,800" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="304.5" y="753.5" width="31.000000000000004" height="18.5" fill="#fff"/>
+<text x="320" y="766" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="600">M2B</text>
+<text x="120" y="915" font-size="14" fill="#444" text-anchor="start" font-weight="400">M1A and M1B: one coil. M2A and M2B: the other.</text>
+<text x="120" y="937" font-size="14" fill="#444" text-anchor="start" font-weight="400">Runs the wrong way? Swap M1A and M1B, power off.</text>
+<rect x="120" y="975" width="470" height="112" rx="8" fill="#fff6f5" stroke="#c62828" stroke-width="1.6"/>
+<text x="136" y="1004" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Before mounting the TMC2209, bridge its</text>
+<text x="136" y="1032" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="400">jumper: middle pad and the pad nearer UART.</text>
+<text x="136" y="1060" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="400">Without it, the firmware can’t reach the driver.</text>
+<text x="876" y="260" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">D26</text>
+<polyline points="890,255 1230,255" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1230" y="222.0" width="270" height="66" rx="8" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="1365.0" y="251.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Servo</text>
+<text x="1365.0" y="272.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">orange wire</text>
+<rect x="978.0" y="244.0" width="64" height="22" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1010" y="260" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="600">330 Ω</text>
+<text x="876" y="350" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">D19</text>
+<polyline points="890,345 1230,345" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1230" y="312.0" width="270" height="66" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1365.0" y="341.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Light bar</text>
+<text x="1365.0" y="362.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">IN</text>
+<rect x="978.0" y="334.0" width="64" height="22" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1010" y="350" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="600">330 Ω</text>
+<text x="876" y="440" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">D25</text>
+<polyline points="890,435 1230,435" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1230" y="402.0" width="270" height="66" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1365.0" y="431.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Start/pause rocker</text>
+<text x="1365.0" y="452.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">momentary, other side to GND</text>
+<polyline points="1500,435 1535,435" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1535,435 1535,449" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1522,449 1548,449" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1527,454 1543,454" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1532,459 1538,459" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="876" y="530" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">D33</text>
+<polyline points="890,525 1230,525" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1230" y="492.0" width="270" height="66" rx="8" fill="#e9f6ea" stroke="#3c8d4a" stroke-width="2"/>
+<text x="1365.0" y="521.0" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Runout sensor</text>
+<text x="1365.0" y="542.0" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">signal: low with filament</text>
+<text x="876" y="655" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">D32</text>
+<polyline points="890,650 1230,650" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="978.0" y="639.0" width="64" height="22" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1010" y="655" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="600">1 kΩ</text>
+<circle cx="1110" cy="650" r="6" fill="#1565c0"/>
+<polyline points="1110,650 1110,732" fill="none" stroke="#37474f" stroke-width="3.2" stroke-linejoin="round"/>
+<rect x="1101.0" y="669.0" width="18" height="46" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1126" y="697" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="600">10 kΩ</text>
+<polyline points="1110,730 1110,744" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1097,744 1123,744" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1102,749 1118,749" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1107,754 1113,754" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1128" y="757" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<rect x="1230" y="600" width="180" height="130" rx="8" fill="#e8f0fb" stroke="#3b6ea5" stroke-width="2"/>
+<text x="1320.0" y="628" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">IRLZ44N</text>
+<text x="1242" y="655" font-size="15" fill="#1a1a1a" text-anchor="start" font-weight="600">Gate</text>
+<text x="1398" y="655" font-size="15" fill="#1a1a1a" text-anchor="end" font-weight="600">Drain</text>
+<text x="1320" y="718" font-size="15" fill="#1a1a1a" text-anchor="middle" font-weight="600">Source</text>
+<polyline points="1320,730 1320,744" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1307,744 1333,744" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1312,749 1328,749" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1317,754 1323,754" fill="none" stroke="#37474f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1338" y="757" font-size="12.5" fill="#37474f" text-anchor="start" font-weight="400">GND</text>
+<polyline points="1410,650 1465,650" fill="none" stroke="#546e7a" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="1465" cy="650" r="6" fill="#546e7a"/>
+<text x="1476" y="655" font-size="14" fill="#1a1a1a" text-anchor="start" font-weight="600">fan black</text>
+<polyline points="1465,650 1465,585" fill="none" stroke="#546e7a" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="1451,612 1479,612 1465,588" fill="#222"/>
+<polyline points="1450,587 1480,587" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1465,585 1465,572" fill="none" stroke="#ef6c00" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1476" y="578" font-size="13.5" fill="#ef6c00" text-anchor="start" font-weight="600">5 V B, fan red</text>
+<text x="1488" y="606" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="400">1N5819</text>
+<rect x="1230" y="830" width="270" height="260" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1365.0" y="860" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Touchscreen</text>
+<text x="1365.0" y="881" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">ESP32-2432S028R</text>
+<text x="876" y="930" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">RX2 (GPIO 16)</text>
+<polyline points="890,925 1230,925" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="1242" y="930" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P1: TX (GPIO 1)</text>
+<text x="876" y="980" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">TX2 (GPIO 17)</text>
+<polyline points="890,975 1230,975" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="1242" y="980" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P3: GPIO 35</text>
+<text x="876" y="1030" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">GND</text>
+<polyline points="890,1025 1230,1025" fill="none" stroke="#37474f" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1242" y="1030" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P1: GND</text>
+<text x="1060" y="910" font-size="13.5" fill="#555" text-anchor="middle" font-weight="400">planned link: needs new firmware</text>
+<text x="1060" y="1050" font-size="13.5" fill="#555" text-anchor="middle" font-weight="400">RX2 and TX2 are the names on the board</text>
+<rect x="1230" y="1118" width="270" height="46" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
+<text x="1365.0" y="1147" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PN532 (switches set to I2C)</text>
+<polyline points="1265,1090 1265,1118" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1265" y="1080" font-size="12.5" fill="#1565c0" text-anchor="middle" font-weight="600">22 SCL</text>
+<polyline points="1335,1090 1335,1118" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1335" y="1080" font-size="12.5" fill="#1565c0" text-anchor="middle" font-weight="600">27 SDA</text>
+<polyline points="1405,1090 1405,1118" fill="none" stroke="#8e24aa" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1405" y="1080" font-size="12.5" fill="#8e24aa" text-anchor="middle" font-weight="600">3.3 V</text>
+<polyline points="1470,1090 1470,1118" fill="none" stroke="#37474f" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="1470" y="1080" font-size="12.5" fill="#37474f" text-anchor="middle" font-weight="600">GND</text>
+<text x="1218" y="1108" font-size="14" fill="#1a1a1a" text-anchor="end" font-weight="600">CN1</text></svg>

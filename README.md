@@ -22,7 +22,7 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 | Touchscreen firmware changes | Not started: [`firmware/touchscreen/`](firmware/touchscreen/) is the original |
 
 - [Parts list](docs/parts.md)
-- [Wiring](docs/wiring.md)
+- [Wiring diagrams](docs/wiring.md), or [all sheets as a PDF](docs/wiring-and-layout.pdf)
 - [Perfboard layout](docs/board.md)
 - [Print guide](print/README.md)
 - [Stock LTS parts you still need](LTS-Respooler-Pro-needed-files/README.md)
