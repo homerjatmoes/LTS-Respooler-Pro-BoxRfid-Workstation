@@ -1,0 +1,53 @@
+"""Builds a BoxRFID sketch on Linux without the Arduino IDE:  python3 tools/build-linux.py SKETCH.ino OUTPUT_FOLDER
+
+BOXRFID_TOOLCHAIN (default ./toolchain) has to hold:
+  x_esp32-core-3.3.8/, x_esp32-libs-3.3.8/   the two zips of the arduino-esp32 3.3.8 release on GitHub, unpacked
+  xtensa-esp-elf/                            crosstool-NG esp-14.2.0_20260121, x86_64-linux-gnu
+  v/                                         a Python venv with esptool 5
+  lib/  TFT_eSPI 2.5.43 (its User_Setup.h replaced by the one next to the sketch), XPT2046_Touchscreen 1.4, Adafruit-PN532 bf9f3f3,
+        Adafruit_BusIO 3b83642, ArduinoJson 7.4.2
+Writes app.bin, which goes at 0x10000.
+"""
+import sys,os,re,glob,subprocess
+from concurrent.futures import ThreadPoolExecutor
+T=os.path.abspath(os.environ.get('BOXRFID_TOOLCHAIN','toolchain')); C=T+'/x_esp32-core-3.3.8/esp32-core-3.3.8'; S=T+'/x_esp32-libs-3.3.8/esp32-libs'; X=T+'/xtensa-esp-elf/bin/xtensa-esp32-elf-'; L=T+'/lib'
+ino,out=sys.argv[1:3]; out=os.path.abspath(out); os.makedirs(out,exist_ok=True); common=os.path.abspath(out)+'/common'; os.makedirs(common,exist_ok=True)
+# prototypes, as the Arduino IDE adds them
+src=open(ino).read(); lines=src.split('\n'); first=None; protos=[]
+for i,l in enumerate(lines):
+    m=re.match(r'^((?:static |inline )*[A-Za-z_][\w:<>]*[\s&*]+[\w]+\([^=;]*\)) *\{',l)
+    if m and not re.match(r'^(if|else|for|while|switch|struct|enum)\b',l):
+        if first is None: first=i
+        protos.append(m.group(1)+';')
+have=set(x.strip() for x in lines if x.rstrip().endswith(';'))
+protos=[p for p in protos if p not in have and 'inline' not in p]
+name=os.path.basename(ino)
+cpp=out+'/sketch.ino.cpp'
+open(cpp,'w').write('#include <Arduino.h>\n#line 1 "%s"\n'%name+'\n'.join(lines[:first])+'\n'+'\n'.join(protos)+'\n#line %d "%s"\n'%(first+1,name)+'\n'.join(lines[first:]))
+libs=[C+'/libraries/'+x+'/src' for x in ('Wire','SPI','WiFi','Network','ESPmDNS','SD','FS','Preferences','SPIFFS')]+[L+'/TFT_eSPI',L+'/XPT2046_Touchscreen',L+'/Adafruit-PN532',L+'/Adafruit_BusIO',L+'/ArduinoJson/src']
+FS=['-DF_CPU=240000000L','-DARDUINO=10607','-DARDUINO_ESP32_2432S028R','-DARDUINO_ARCH_ESP32','-DARDUINO_BOARD="ESP32_2432S028R"','-DARDUINO_VARIANT="jczn_2432s028r"','-DARDUINO_PARTITION_default','-DARDUINO_HOST_OS="linux"','-DARDUINO_FQBN="esp32:esp32:jczn_2432s028r"','-DESP32=ESP32','-DCORE_DEBUG_LEVEL=0','-DARDUINO_USB_CDC_ON_BOOT=0',f'@{S}/flags/defines','-iprefix',S+'/include/',f'@{S}/flags/includes',f'-I{S}/dio_qspi/include',f'-I{C}/cores/esp32',f'-I{C}/variants/jczn_2432s028r']+['-I'+l for l in libs]
+def srcs(d,rec):
+    r=[]
+    for e in('c','cpp','S'): r+=glob.glob(d+('/**/*.' if rec else '/*.')+e,recursive=rec)
+    return sorted(r)
+core=srcs(C+'/cores/esp32',True)+srcs(C+'/variants/jczn_2432s028r',True)
+lib=[f for l in libs if not l.startswith(L+'/ArduinoJson') for f in srcs(l,not l.startswith(L))]
+def cc(f):
+    o=(out if f==cpp else common)+'/'+re.sub(r'\W','_',f.replace(T,'').replace(out,''))+'.o'
+    if f!=cpp and os.path.exists(o): return o,0,''
+    e=f.rsplit('.',1)[1]; k={'c':['gcc','c_flags'],'cpp':['g++','cpp_flags'],'S':['gcc','S_flags']}[e]
+    r=subprocess.run([X+k[0]]+(['-x','assembler-with-cpp'] if e=='S' else [])+['-c',f'@{S}/flags/{k[1]}','-w','-Os']+FS+[f,'-o',o],capture_output=True,text=True)
+    return o,r.returncode,r.stderr
+with ThreadPoolExecutor(os.cpu_count()) as p: res=list(p.map(cc,[cpp]+lib+core))
+bad=[r for r in res if r[1]]
+if bad:
+    for r in bad[:6]: print(r[0],r[2][:2500])
+    sys.exit(1)
+o=[r[0] for r in res]; n=1+len(lib); a=common+'/core.a'
+if os.path.exists(a): os.remove(a)
+subprocess.run([X+'gcc-ar','cr',a]+o[n:],check=True)
+elf=out+'/fw.elf'
+r=subprocess.run([X+'g++',f'-Wl,--Map={out}/fw.map',f'-L{S}/lib',f'-L{S}/ld',f'-L{S}/dio_qspi','-Wl,--wrap=esp_panic_handler',f'@{S}/flags/ld_flags',f'@{S}/flags/ld_scripts','-Wl,--start-group']+o[:n]+[a,f'@{S}/flags/ld_libs','-Wl,--end-group','-Wl,-EL','-o',elf],capture_output=True,text=True)
+if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
+subprocess.run([T+'/v/bin/esptool','--chip','esp32','elf2image','--flash-mode','dio','--flash-freq','40m','--flash-size','4MB','--elf-sha256-offset','0xb0','-o',out+'/app.bin',elf],check=True,stdout=subprocess.DEVNULL)
+print('ok',os.path.getsize(out+'/app.bin'))

@@ -1,0 +1,54 @@
+# Wiring
+
+> Untested. The ESP32 pins are those of the LTS Driver Board V1.1 schematic, so the original firmware runs without changes.
+> All grounds connect together. Never plug or unplug the motor while it has power.
+
+## Power
+
+Set the PD board to 12 V before connecting anything: **S1 on, S2 off, S3 on**. Check the voltage with a meter.
+
+| 12 V goes to | Which powers |
+|---|---|
+| TMC2209 VM | Motor. 100 uF, 25 V from VM to GND, close to the driver |
+| Buck 1 | ESP32 (VIN) and LED stick |
+| Buck 2 | Servo and fan |
+| Buck 3 | Touchscreen (VIN) |
+
+Keep the three 5 V outputs apart. Check each one for about 5 V before connecting it.
+Unplug the PD power before you connect USB to flash either ESP32.
+
+## ESP32
+
+| Pin | Goes to |
+|---|---|
+| VIN | 5 V from buck 1 |
+| 3V3 | TMC2209 VIO |
+| D13 / D14 / D27 | TMC2209 EN / STEP / DIR |
+| D23 / D18 | TMC2209 MS1 / MS2 |
+| D21 | TMC2209 PDN_UART, with 10 kohm from there to 3V3 |
+| D22 | The same PDN_UART point, through 1 kohm |
+| D26 | Servo signal, through 330 ohm |
+| D19 | LED stick IN, through 330 ohm |
+| D25 | Button, other side to GND |
+| D33 | Filament switch, other side to GND |
+| D32 | MOSFET gate through 1 kohm, with 10 kohm from gate to GND |
+
+## Fan
+
+| From | To |
+|---|---|
+| Fan red, and the striped end of the diode | 5 V from buck 2 |
+| Fan black, and the other end of the diode | MOSFET drain |
+| MOSFET source | GND |
+
+## Touchscreen link (planned)
+
+This needs changes in both firmwares.
+
+| Touchscreen | ESP32 DevKit |
+|---|---|
+| GPIO 1 (TX, on P1) | GPIO 16 |
+| GPIO 35 (on P3) | GPIO 17 |
+| GND | GND |
+
+The PN532 stays on GPIO 27 (SDA) and 22 (SCL).
