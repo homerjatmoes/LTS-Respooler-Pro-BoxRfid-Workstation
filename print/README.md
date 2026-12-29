@@ -32,6 +32,8 @@ The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS
 
 ## Console: measure your parts first
 
+Print the [fit test pieces](fit-test/README.md) before the large console parts.
+
 | Measure | Assumed |
 |---|---|
 | Touchscreen: board to the front of the glass | 4 mm |
