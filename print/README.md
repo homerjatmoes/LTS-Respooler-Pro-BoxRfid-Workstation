@@ -15,17 +15,20 @@ PETG. Only the case needs supports. None of these have been test-printed.
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
 | `console-front-one-color.3mf` | - | The same part with the artwork engraved 0.6 mm. Print one or the other |
 | `reader-clip.3mf` | - | Holds the PN532 |
-| `light-bar-cover.3mf` | - | Clear PETG |
+| `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
+| `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side; the cut corner shows which way it goes |
+| `front-panel-one-color.3mf`, `power-nameplate-one-color.3mf` | - | The same parts with engraved lettering. Print one or the other |
+| `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
 | `holder-crossbar.3mf` | - | **Print 2** |
 | `holder-axle.3mf` | - | Print 1, with a brim |
 | `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. Plate 2 has the two-color console front, and supports for the case only. Plate 6 is the clear light bar cover |
+| `all-parts-plate-1.3mf` to `-7` | - | Every part above in the right quantity. Plate 2 has the two-color console front, plate 4 the panel and nameplate, plate 7 the clear diffuser |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS-Respooler-Pro-needed-files/).
 
-[`step/`](step/) has an editable STEP file of each part, with the same name. The console front has a second one for the RFID artwork. If you change one, export it again for printing.
+[`step/`](step/) has an editable STEP file of each part, with the same name. The console front, front panel and nameplate each have a second one for their artwork or lettering. If you change one, export it again for printing.
 
 ## Console: measure your parts first
 
@@ -37,6 +40,14 @@ The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS
 | PN532: solder sticking out on the tag side | 1.2 mm at most |
 | Momentary rocker: panel hole | 28 x 11 mm |
 | Round power switch: panel hole | 19 mm, with a 2 mm notch |
+| Light bar | 54 x 10 x 1.6 mm board |
+
+The front panel slides up into the console front from below, with 0.3 mm of room at the sides and top. The tray keeps it in, without glue or screws.
+
+1. Put the diffuser and the light bar into the panel's back, then clip in the rocker.
+2. Fit the touchscreen and the PN532 to the console front.
+3. Slide the panel up.
+4. Lower the front onto the tray and fit the four side screws.
 
 Test tag reading before closing the console, and plug in the touchscreen's cables before screwing it down.
 Don't lift the machine by the console: three screws hold it to the edge of the base.
