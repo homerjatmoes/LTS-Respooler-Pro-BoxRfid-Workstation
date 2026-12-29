@@ -25,13 +25,32 @@ Unplug the PD power before you connect USB to flash either ESP32.
 | 3V3 | TMC2209 VIO |
 | D13 / D14 / D27 | TMC2209 EN / STEP / DIR |
 | D23 / D18 | TMC2209 MS1 / MS2 |
-| D21 | TMC2209 PDN_UART, with 10 kohm from there to 3V3 |
-| D22 | The same PDN_UART point, through 1 kohm |
+| D21 | TMC2209 UART, with 10 kohm from there to 3V3 |
+| D22 | The same UART point, through 1 kohm |
 | D26 | Servo signal, through 330 ohm |
 | D19 | LED stick IN, through 330 ohm |
 | D25 | Button, other side to GND |
 | D33 | Filament switch, other side to GND |
 | D32 | MOSFET gate through 1 kohm, with 10 kohm from gate to GND |
+
+## TMC2209: Watterott SilentStepStick v2
+
+Other makers order these pins differently, so go by the names on your board.
+
+1. **Close the UART jumper before you mount it.** It is the row of three small pads on the chip side, open from the factory.
+   Bridge the **middle pad and the one nearer the UART pin**, not all three. Without it, the firmware can't talk to the driver.
+2. Solder the headers so that the **labels face up** and the chip faces the perfboard.
+3. Leave **PDN** and **SPRD** unconnected. A voltage on SPRD changes how the motor is driven.
+4. The heatsink goes on the labeled side, over the chip, with electrically insulating thermal tape. It must not touch any pin.
+
+| Pins | Go to |
+|---|---|
+| M1A, M1B | One motor coil |
+| M2A, M2B | The other motor coil |
+| VM, and the GND next to it | 12 V, with the 100 uF capacitor |
+| VIO, and the GND next to it | 3V3 |
+
+The small trimmer isn't used, because the firmware sets the motor current.
 
 ## Servo
 
