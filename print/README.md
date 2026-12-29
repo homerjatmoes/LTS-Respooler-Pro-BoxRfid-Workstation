@@ -16,9 +16,15 @@ PETG. Only the case needs supports. None of these have been test-printed.
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `light-bar-cover.3mf` | - | Clear PETG |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
-| `all-parts-plate-1.3mf`, `-2`, `-3` | - | Every part above, plus the small-spool holder (2 sides, 2 crossbars, axle, cone nuts). Use a brim on the axle. Take the clear cover off plate 2 and print it separately |
+| `holder-side.3mf` | - | Small-spool holder. **Print 2** |
+| `holder-crossbar.3mf` | - | **Print 2** |
+| `holder-axle.3mf` | - | Print 1, with a brim |
+| `holder-cone-nut.3mf` | - | **Print 2** |
+| `all-parts-plate-1.3mf`, `-2`, `-3` | - | Every part above in the right quantity. Take the clear cover off plate 2 and print it separately |
 
-The other parts are the stock Respooler Pro prints.
+The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS-Respooler-Pro-needed-files/).
+
+[`step/`](step/) has an editable STEP file of each part, with the same name. If you change one, export it again for printing.
 
 ## Console: measure your parts first
 
