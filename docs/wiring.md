@@ -33,6 +33,14 @@ Unplug the PD power before you connect USB to flash either ESP32.
 | D33 | Filament switch, other side to GND |
 | D32 | MOSFET gate through 1 kohm, with 10 kohm from gate to GND |
 
+## Servo
+
+| Wire | Goes to |
+|---|---|
+| Orange (signal) | D26, through 330 ohm |
+| Red | 5 V from buck 2, with 100 uF and 100 nF to GND close to the servo |
+| Brown | GND |
+
 ## Fan
 
 | From | To |
@@ -40,6 +48,8 @@ Unplug the PD power before you connect USB to flash either ESP32.
 | Fan red, and the striped end of the diode | 5 V from buck 2 |
 | Fan black, and the other end of the diode | MOSFET drain |
 | MOSFET source | GND |
+
+On an IRLZ44N with the label facing you and the legs down, the legs are gate, drain, source from left to right.
 
 ## Touchscreen link (planned)
 

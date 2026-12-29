@@ -23,7 +23,7 @@ The ESP32 board sits 1 mm in from the left edge, so only its port sticks out.
 | USB-C power board | Between the sockets. Pins in columns 10-11: VCC in row 9, GND in row 16. `port-spacer` goes under its port |
 | TMC2209, soldered straight in | Columns 8-15, rows 1 and 6 |
 | 100 uF, 25 V | Between columns 17 and 18, row 3 |
-| Fan MOSFET | Column 20, rows 4-6 |
+| Fan MOSFET, IRLZ44N | Column 20, metal tab to the right: source in row 4, drain in row 5, gate in row 6. The tab is live (drain), so cover it with tape |
 | Buck 1, for the ESP32 and LED stick | Under the ESP32, right of the power board. Input to the left, plus at the front |
 | Buck 2, for the servo and fan | Front left. Input to the left, plus at the front |
 | Buck 3, for the touchscreen | Not on this board: put it next to the touchscreen |

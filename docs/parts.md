@@ -11,12 +11,12 @@
 | USB-C PD trigger board, 20 x 30 mm, with switches | 1 | Set to 12 V |
 | USB-C to USB-C cable, 3 A | 1 | The charger must offer 12 V and at least 30 W |
 | Fixed 5 V buck module, 17.5 x 12.3 x 4.3 mm | 3 | One each for the ESP32, the servo and fan, and the touchscreen |
-| 9 g servo, 180 degree positional | 1 | |
+| 9 g servo, SG90 size, 180 degree positional | 1 | 500-2500 us pulse range |
 | WS2812B-8 LED stick, 54 x 10 mm | 1 | |
 | 5 V fan, 30 x 30 x 10 mm | 1 | 24 mm hole spacing |
 | Filament runout switch | 1 | Its signal must go low with filament present |
 | Momentary button | 1 | |
-| Logic-level N-MOSFET (IRLZ44N or AO3400) | 1 | Fan |
+| IRLZ44N logic-level MOSFET | 1 | Fan |
 | 1N5819 diode | 1 | Fan |
 | Resistors | 6 | 2 x 330 ohm, 2 x 1 kohm, 2 x 10 kohm |
 | 100 uF electrolytic, 25 V | 3 | TMC2209, buck 1 output, servo |
