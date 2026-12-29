@@ -4,8 +4,9 @@
 
 | Part | Qty | Notes |
 |---|---|---|
-| ESP32 DevKit V1, 30-pin, USB-C | 1 | ESP32-WROOM-32, on 8.5 mm female headers |
-| TMC2209 StepStick with heatsink | 1 | Must have UART |
+| ESP32 DevKit V1, 30-pin, USB-C | 1 | ESP32-WROOM-32 |
+| Female header, 15-pin, 8.5 mm tall | 2 | ESP32 sockets |
+| TMC2209 StepStick with heatsink | 1 | Must have UART. Heatsink up to 12 mm |
 | NEMA 17 stepper, 38 mm long | 1 | 5 mm shaft |
 | USB-C PD trigger board, 20 x 30 mm, with switches | 1 | Set to 12 V |
 | USB-C to USB-C cable, 3 A | 1 | The charger must offer 12 V and at least 30 W |

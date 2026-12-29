@@ -1,0 +1,39 @@
+# Perfboard
+
+> Untested. Positions were scaled from the sellers' pictures. Dry-fit every module before you solder, starting with the USB-C power board between the ESP32 sockets.
+
+![Perfboard layout seen from above](board-layout.png)
+
+## Cutting a 5 x 7 cm board to 55.4 x 48.1 mm
+
+Lay it with the 7 cm side running left to right.
+
+1. Take 1.9 mm off the **back** edge only.
+2. Cut the left edge **10.7 mm left of the holes for VIN and 3V3** (column 4). Column 1 is then 3.05 mm in.
+3. Cut the right edge to a length of 55.4 mm.
+4. Drill four 3.2 mm holes, each 3.3 mm in from both edges.
+
+The ESP32 board sits 1 mm in from the left edge, so only its port sticks out.
+
+## Positions
+
+| Part | Position |
+|---|---|
+| ESP32 sockets, 8.5 mm tall | Columns 4-18, rows 8 and 18 |
+| USB-C power board | Between the sockets. Pins in columns 10-11: VCC in row 9, GND in row 16. `port-spacer` goes under its port |
+| TMC2209, soldered straight in | Columns 8-15, rows 1 and 6 |
+| 100 uF, 25 V | Between columns 17 and 18, row 3 |
+| Fan MOSFET | Column 20, rows 4-6 |
+| Buck 1, for the ESP32 and LED stick | Under the ESP32, right of the power board. Input to the left, plus at the front |
+| Buck 2, for the servo and fan | Front left. Input to the left, plus at the front |
+| Buck 3, for the touchscreen | Not on this board: put it next to the touchscreen |
+
+## Assembly
+
+1. Set the power board to 12 V and test it first. The ESP32 covers its switches later.
+2. Put insulating tape under the modules, because the perfboard has pads on top.
+3. Trim everything underneath to 3 mm or less.
+4. Fit three M3x6 screws. **Leave out the back-left one**: its head would touch the power board.
+5. Put the back-right screw in before you plug in the ESP32.
+6. Lower the case straight down over both ports.
+7. Connect only one port at a time.
