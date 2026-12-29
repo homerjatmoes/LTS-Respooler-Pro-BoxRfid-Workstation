@@ -12,7 +12,8 @@ PETG. Only the case needs supports. None of these have been test-printed.
 | `blank-panel.3mf` | Control Panel | Closes the old button opening |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
-| `console-front.3mf` | - | Sloping face down. Measure your parts first, see below |
+| `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
+| `console-front-one-color.3mf` | - | The same part with the artwork engraved 0.6 mm. Print one or the other |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `light-bar-cover.3mf` | - | Clear PETG |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
@@ -20,11 +21,11 @@ PETG. Only the case needs supports. None of these have been test-printed.
 | `holder-crossbar.3mf` | - | **Print 2** |
 | `holder-axle.3mf` | - | Print 1, with a brim |
 | `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf`, `-2`, `-3` | - | Every part above in the right quantity. Take the clear cover off plate 2 and print it separately |
+| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. Plate 2 has the two-color console front, and supports for the case only. Plate 6 is the clear light bar cover |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS-Respooler-Pro-needed-files/).
 
-[`step/`](step/) has an editable STEP file of each part, with the same name. If you change one, export it again for printing.
+[`step/`](step/) has an editable STEP file of each part, with the same name. The console front has a second one for the RFID artwork. If you change one, export it again for printing.
 
 ## Console: measure your parts first
 
