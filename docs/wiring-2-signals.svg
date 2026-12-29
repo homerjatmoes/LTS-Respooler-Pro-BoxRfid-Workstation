@@ -139,15 +139,15 @@
 <text x="1365.0" y="860" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">Touchscreen</text>
 <text x="1365.0" y="881" font-size="14.5" fill="#444" text-anchor="middle" font-weight="400">ESP32-2432S028R</text>
 <text x="876" y="930" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">RX2 (GPIO 16)</text>
-<polyline points="890,925 1230,925" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polyline points="890,925 1230,925" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
 <text x="1242" y="930" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P1: TX (GPIO 1)</text>
 <text x="876" y="980" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">TX2 (GPIO 17)</text>
-<polyline points="890,975 1230,975" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<polyline points="890,975 1230,975" fill="none" stroke="#1565c0" stroke-width="3.2" stroke-linejoin="round"/>
 <text x="1242" y="980" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P3: GPIO 35</text>
 <text x="876" y="1030" font-size="16" fill="#1a1a1a" text-anchor="end" font-weight="600">GND</text>
 <polyline points="890,1025 1230,1025" fill="none" stroke="#37474f" stroke-width="3.2" stroke-linejoin="round"/>
 <text x="1242" y="1030" font-size="15.5" fill="#1a1a1a" text-anchor="start" font-weight="600">P1: GND</text>
-<text x="1060" y="910" font-size="13.5" fill="#555" text-anchor="middle" font-weight="400">planned link: needs new firmware</text>
+<text x="1060" y="910" font-size="13.5" fill="#555" text-anchor="middle" font-weight="400">needs the firmware in the repo</text>
 <text x="1060" y="1050" font-size="13.5" fill="#555" text-anchor="middle" font-weight="400">RX2 and TX2 are the names on the board</text>
 <rect x="1230" y="1118" width="270" height="46" rx="8" fill="#fff1e3" stroke="#d9782d" stroke-width="2"/>
 <text x="1365.0" y="1147" font-size="18" fill="#1a1a1a" text-anchor="middle" font-weight="600">PN532 (switches set to I2C)</text>

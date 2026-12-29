@@ -201,7 +201,7 @@ static int TFT_H = 240;
 static const int UI_HEADER_H = 32;
 static const int UI_STATUS_H = 24;
 
-static const char* APP_VERSION = "V4.2.1-X2";   // X2: also reads and writes QIDI's exact-color tags
+static const char* APP_VERSION = "V4.2.1-X2-W1";   // X2, workstation 1: also reads and writes QIDI's exact-color tags
 static const char* WIFI_HOSTNAME = "boxrfid";
 
 static const int BL_PWM_FREQ = 5000;
@@ -808,6 +808,9 @@ enum UIState {
   UI_WIFI_DEBUG,
   UI_SEND_SELECT,
   UI_SEND_OVERWRITE_CONFIRM,
+
+  UI_RESPOOLER,
+  UI_RESPOOLER_SETTINGS,
 
   UI_MESSAGE_OK,
   UI_KEYBOARD
@@ -6535,6 +6538,9 @@ static void readAutoReturnTick() {
   }
 }
 
+static bool hit(int bx, int by, int bw, int bh, int tx, int ty);
+#include "respooler_ui.h"
+
 // ==================== UI drawing ====================
 static void drawMainScreen() {
   tft.fillScreen(TFT_BLACK);
@@ -6545,6 +6551,7 @@ static void drawMainScreen() {
   fillButton(20, 110, 140, 50, TFT_DARKCYAN, TFT_WHITE, TR(STR_SETUP), TFT_WHITE, 2);
   fillButton(160, 110, 140, 50, (currentTagMode == TAGMODE_QIDI) ? TFT_DARKGREEN : TFT_NAVY, TFT_WHITE,
              tagModeLabel(), TFT_WHITE, 2);
+  drawRespoolerMenuButton();
 
   drawStatusBarFrame();
   drawMainMenuStatus();
@@ -7959,6 +7966,9 @@ static void uiRedrawIfNeeded() {
     case UI_SEND_SELECT:        drawSendSelectScreen(); break;
     case UI_SEND_OVERWRITE_CONFIRM: drawConfirmScreen("Snapmaker U1", "Filament erkannt", "ToolHead wirklich", "ueberschreiben?"); break;
 
+    case UI_RESPOOLER:          drawRespoolerScreen(); break;
+    case UI_RESPOOLER_SETTINGS: drawRespoolerSettingsScreen(); break;
+
     case UI_MESSAGE_OK:         drawMessageOkScreen(); break;
     case UI_KEYBOARD:           drawKeyboardScreen(); break;
   }
@@ -7987,6 +7997,8 @@ static void uiHandleTouch(int x, int y) {
     }
     return;
   }
+
+  if (rspHandleTouch(x, y)) return;
 
   if (ui == UI_WIFI_DEBUG) {
     if (hit(8, 40, 72, 28, x, y)) { ui = UI_SETUP; needRedraw = true; return; }
@@ -8018,6 +8030,7 @@ static void uiHandleTouch(int x, int y) {
   }
 
   if (ui == UI_MAIN) {
+    if (hit(20, 166, 280, 46, x, y)) { autoPanelVisible = false; ui = UI_RESPOOLER; needRedraw = true; return; }
     if (hit(20, 50, 140, 50, x, y))  {
       readOpenSpoolDetailsVisible = false;
       readPopupVisible = false;
@@ -9039,6 +9052,7 @@ static void uiTick() {
 
   bool tagInfoVisible =
       (ui == UI_READ && readPopupVisible) ||
+      (ui == UI_RESPOOLER && rspLinked && rspState == 'R') ||
       (currentTagMode == TAGMODE_OPENSPOOL && ui == UI_MAIN && autoPanelVisible);
   if (tagInfoVisible) lastUserActivityMs = millis();
 
@@ -9086,7 +9100,7 @@ static void uiTick() {
 
 // ==================== Arduino setup / loop ====================
 void setup() {
-  Serial.begin(115200);
+  rspBegin();
   delay(300);
 
   WiFi.persistent(false);
@@ -9161,6 +9175,7 @@ void setup() {
 }
 
 void loop() {
+  rspTick();
   handleSdHotplug();
   uiTick();
   handleWifiTasks();

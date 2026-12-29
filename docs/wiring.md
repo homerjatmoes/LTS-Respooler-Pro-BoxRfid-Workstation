@@ -1,6 +1,6 @@
 # Wiring
 
-> Untested. The ESP32 pins are those of the LTS Driver Board V1.1 schematic, so the original firmware runs without changes.
+> Untested. The ESP32 pins are those of the LTS Driver Board V1.1 schematic, plus two for the touchscreen.
 > All grounds connect together. Never plug or unplug the motor while it has power.
 
 All sheets in one file for printing: [wiring-and-layout.pdf](wiring-and-layout.pdf). The perfboard is on its [own page](board.md).
@@ -85,9 +85,9 @@ The small trimmer isn't used, because the firmware sets the motor current.
 
 On an IRLZ44N with the label facing you and the legs down, the legs are gate, drain, source from left to right.
 
-## Touchscreen link (planned)
+## Touchscreen link
 
-This needs changes in both firmwares.
+Both boards need the [firmware from this repository](../firmware/README.md).
 
 | Touchscreen | ESP32 DevKit |
 |---|---|

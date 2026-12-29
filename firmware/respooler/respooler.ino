@@ -1,20 +1,17 @@
 // ---------------- LTS RESPOOLER DRIVER BOARD CODE -----------------
+// Changed for the LTS Respooler Pro + BoxRFID workstation. See firmware/README.md for the list of changes.
+// Original: https://github.com/LukasT03/LTS-Respooler, Code_Driver-Board.ino, commit bff4044, MIT License
 
 #include <TMCStepper.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
 #include <math.h>
 #include <string>
-#include <WiFi.h>
-#include <WiFiClientSecure.h>
-#include <HTTPClient.h>
-#include <Update.h>
 #include <ArduinoJson.h>
 #include <Adafruit_NeoPixel.h>
 #include <Arduino.h>
 #include "esp_bt.h"
 #include "esp_bt_main.h"
-#include "esp_coexist.h"
 #include <driver/ledc.h>
 #include "esp_private/periph_ctrl.h"
 #include "driver/gpio.h"
@@ -22,6 +19,7 @@
 
 // ------------------------ Board Info ----------------------------
 #define FIRMWARE_VERSION "1.3.3"
+#define WORKSTATION_VERSION "W1"
 #define BOARD_NAME "LTS DB"
 
 // --------------------- Hardware Pin Defines ---------------------
@@ -36,6 +34,21 @@
 #define BUTTON_PIN 25
 #define FAN_PIN 32
 #define SERVO_PIN 26
+#define LINK_RX_PIN 16  // from the touchscreen's TX (GPIO 1)
+#define LINK_TX_PIN 17  // to the touchscreen's GPIO 35
+
+// ------------------- Workstation hardware ------------------------
+// 58 and 20 tooth pulleys on a 420 mm HTD 3M belt. The stock Pro has 52 and 18
+#define SPOOL_PULLEY_TEETH 58.0f
+#define MOTOR_PULLEY_TEETH 20.0f
+// The guide may move 29.5 mm to each side before it touches the frame. 80 degrees from the middle is 29.3 mm
+#define GUIDE_ANGLE_MIN 10
+#define GUIDE_ANGLE_MAX 170
+#define BAR_LEDS 8
+#define BAR_REVERSED false  // true if the bar fills from the wrong end
+#define BAR_MAX_LEVEL 150   // brightest level of one color, out of 255
+#define LINK_BAUD 115200
+#define LINK_TIMEOUT_MS 5000
 
 // ------------------------ Motor Parameters ----------------------
 #define MICROSTEPPING 8
@@ -50,14 +63,11 @@
 #define ACCEL_UPDATE_INTERVAL 20
 #define ACCEL_STEP 5
 #define LED_CONN_PULSE_MAX 60
-#define STATUS_NOTIFY_INTERVAL 400
-#define LED_BLINK_INTERVAL 1000
 #define TORQUE_SG_IGNORE 20
 #define TORQUE_SG_LIMIT_LOW 0.72
 #define TORQUE_SG_LIMIT_MED 0.85
 #define TORQUE_SG_LIMIT_HIGH 0.97
 #define TORQUE_BELOW_MS 700
-#define MIN_RSSI_THRESHOLD -90
 #define FILAMENT_LOSS_REF_INTERVAL_US 93
 #define DEFAULT_CALIBRATION_MS 840000
 #define RESUME_SAVE_INTERVAL_MS 2000
@@ -91,16 +101,17 @@ int targetWeight = 0;                         // 0-3
 int torqueLimit = 0;                          // 0-3
 int jingleStyle = 0;                          // 0-3
 unsigned long calibrationAt85Speed = DEFAULT_CALIBRATION_MS;  // ms
-String wifiSSID = "";                         // string
-String wifiPassword = "";                     // string
 int fanSpeed = 60;                            // 0–100
 bool fanAlwaysOn = false;                     // true, false
 unsigned long fanStopAfter = 0;
 
-int servoAngleR = 5;        // deg
-int servoAngleL = 175;      // deg
+int servoAngleR = GUIDE_ANGLE_MIN;  // deg
+int servoAngleL = GUIDE_ANGLE_MAX;  // deg
 float servoStepMm = 1.75f;  // mm
 bool servoHomeIsR = true;   // true, false
+int sourceWeight = 3;       // 1-3: 1 kg, 500 g, 250 g on the spool being emptied. Only sizes the progress and time left
+bool filamentSensorInverted = false;  // false: the signal is low with filament
+bool bleEnabled = false;    // phone app over Bluetooth, takes effect after a restart
 
 // ----------------- Board variant identifier -----------------
 uint8_t boardVariant = 0;
@@ -116,6 +127,12 @@ TMC2209Stepper driver(&TMCSerial, R_SENSE, 0);
 NimBLECharacteristic* pCharacteristic = nullptr;
 Preferences prefs;
 String serialRxLine;
+String linkRxLine;
+unsigned long lastLinkRx = 0;
+bool linkSeen = false;
+volatile bool linkStatusDue = false;
+volatile bool linkConfigDue = true;
+TaskHandle_t mainTaskHandle = nullptr;
 
 float guideServoPos = 0.0f;
 bool guideServoTowardsL = true;
@@ -172,118 +189,71 @@ float lastProgress = 0.0;
 int lastSpeedPercent = 100;
 int lastChipTemperature = 0;
 int lastRemainingTime = 0;
-volatile bool otaInProgress = false;
 SemaphoreHandle_t bleNotifyMutex = nullptr;
 char currentState = 'I';
 
-Adafruit_NeoPixel led(1, LED_PIN, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel led(BAR_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 int ledPulseValue = 0;
 int ledPulseDirection = 1;
 unsigned long lastLedPulseTime = 0;
-uint16_t greenDitherAcc = 0;
 
-// ---------- OTA LED pulse task handle and function ------------
-TaskHandle_t otaLedPulseTaskHandle = nullptr;
-TaskHandle_t wifiScanTaskHandle = nullptr;
-void otaLedPulseTask(void* parameter) {
-  pwmValue = calculatePWM(ledBrightness);
-  int otaLedPulse = 0;
-  int otaLedDir = 1;
-  uint16_t blueDitherAcc = 0;
-
-  while (otaInProgress) {
-    otaLedPulse += otaLedDir * 1;
-    if (otaLedPulse >= LED_CONN_PULSE_MAX) {
-      otaLedPulse = LED_CONN_PULSE_MAX;
-      otaLedDir = -1;
-    } else if (otaLedPulse <= 0) {
-      otaLedPulse = 0;
-      otaLedDir = 1;
-    }
-
-    setLedcDuty(LEDC_CHANNEL_2, LED_CONN_PULSE_MAX - otaLedPulse);
-
-    uint16_t pulse255 = (uint16_t)((otaLedPulse * 255 + (LED_CONN_PULSE_MAX / 2)) / LED_CONN_PULSE_MAX);
-    uint16_t scaled16 = (uint16_t)pulse255 * (uint16_t)pwmValue;
-    uint8_t baseVal = scaled16 / 255;
-    uint8_t remainder = scaled16 % 255;
-    blueDitherAcc = (uint16_t)(blueDitherAcc + remainder);
-    if (blueDitherAcc >= 255) {
-      baseVal++;
-      blueDitherAcc -= 255;
-    }
-
-    led.setPixelColor(0, led.Color(0, 0, baseVal));
-    led.show();
-    vTaskDelay(5 / portTICK_PERIOD_MS);
-  }
-  setLedcDuty(LEDC_CHANNEL_2, LED_CONN_PULSE_MAX);
-  led.setPixelColor(0, 0);
+// ------------------------- Light bar -----------------------------
+inline uint8_t barLevel(uint8_t v) {
+  return (uint8_t)((uint16_t)v * BAR_MAX_LEVEL / 255);
+}
+void barSet(int i, uint8_t red, uint8_t green, uint8_t blue) {
+  if (BAR_REVERSED) i = BAR_LEDS - 1 - i;
+  led.setPixelColor(i, led.Color(barLevel(red), barLevel(green), barLevel(blue)));
+}
+void barFill(uint8_t red, uint8_t green, uint8_t blue) {
+  for (int i = 0; i < BAR_LEDS; i++) barSet(i, red, green, blue);
   led.show();
-  vTaskDelete(NULL);
+}
+// Fills from the left. The LED at the end of the bar pulses, and shows the progress within its own eighth
+void barProgress(float percent, uint8_t pulse, bool paused) {
+  float lit = constrain(percent, 0.0f, 100.0f) * BAR_LEDS / 100.0f;
+  for (int i = 0; i < BAR_LEDS; i++) {
+    float part = constrain(lit - (float)i, 0.0f, 1.0f);
+    float level;
+    if (part >= 1.0f) level = 1.0f;
+    else if (i == (int)lit) level = 0.08f + (0.15f + 0.6f * part) * (float)pulse / 255.0f;
+    else level = 0.0f;
+    if (paused) level *= 0.35f + 0.65f * (float)pulse / 255.0f;
+    uint8_t v = (uint8_t)lroundf(level * (float)pwmValue);
+    if (paused) barSet(i, v, v / 2, 0);
+    else barSet(i, 0, v, 0);
+  }
+  led.show();
 }
 
-void wifiScanTask(void* parameter) {
-  WiFi.disconnect(true);
-  int n = WiFi.scanNetworks();
-  StaticJsonDocument<256> ssidDoc;
-  JsonArray arr = ssidDoc.createNestedArray("SSID_LIST");
-  for (int i = 0; i < n; i++) {
-    int rssi = WiFi.RSSI(i);
-    if (rssi > MIN_RSSI_THRESHOLD) {
-      String ssid = WiFi.SSID(i);
-      if (ssid.length() > 0 && ssid.length() < 33) {
-        arr.add(ssid);
-      }
-    }
-  }
-  if (deviceConnected && pCharacteristic) {
-    String jsonOut;
-    serializeJson(ssidDoc, jsonOut);
-    if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-    pCharacteristic->setValue(jsonOut.c_str());
-    pCharacteristic->notify();
-    if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-  }
-  WiFi.scanDelete();
-  prefs.begin("respooler", true);
-  String ssid = prefs.getString("ssid", "");
-  String pwd = prefs.getString("pwd", "");
-  prefs.end();
-  if (ssid.length() > 0 && pwd.length() > 0) {
-    WiFi.begin(ssid.c_str(), pwd.c_str());
-  }
-  wifiScanTaskHandle = nullptr;
-  vTaskDelete(NULL);
-}
-
-void pollSerialCommands() {
-  while (Serial.available() > 0) {
-    char c = (char)Serial.read();
+// Reads whole lines from USB or the touchscreen. Lines that aren't JSON, such as boot messages, are ignored
+bool pollCommandLines(Stream& port, String& line) {
+  bool got = false;
+  while (port.available() > 0) {
+    char c = (char)port.read();
     if (c == '\r') continue;
-
     if (c == '\n') {
-      serialRxLine.trim();
-      if (serialRxLine.length() > 0) {
-        if (serialRxLine.length() > 512) {
-          serialRxLine = "";
-        } else {
-          std::string cmd(serialRxLine.c_str());
-          handleCommand(cmd);
-          serialRxLine = "";
-        }
-      } else {
-        serialRxLine = "";
+      line.trim();
+      if (line.length() > 0 && line.length() < 512 && line[0] == '{') {
+        std::string cmd(line.c_str());
+        line = "";
+        handleCommand(cmd);
+        got = true;
       }
-    } else {
-      if (serialRxLine.length() < 512) serialRxLine += c;
+      line = "";
+    } else if (line.length() < 512) {
+      line += c;
     }
   }
+  return got;
 }
-
-// -------------- Wi-Fi connect async status --------------
-bool wifiConnectInProgress = false;
-unsigned long wifiConnectStartTime = 0;
+void pollSerialCommands() {
+  pollCommandLines(Serial, serialRxLine);
+  if (pollCommandLines(Serial2, linkRxLine)) {
+    lastLinkRx = millis();
+    linkSeen = true;
+  }
+}
 
 // ------------------ Helper and utility functions ---------------
 int calculatePWM(int brightnessPercent) {
@@ -348,6 +318,14 @@ unsigned long estimatedTotalMs(unsigned long intervalUs) {
   int currSpeedPercent = round((float)speedPercent * ((float)baseTargetStepIntervalMicros / (float)intervalUs));
   currSpeedPercent = constrain(currSpeedPercent, 50, 140);
   return calibrationAt85Speed * (85.0 / currSpeedPercent);
+}
+
+// The stop weight if one is set, otherwise the size of the spool being emptied
+unsigned long effectiveTotalMs() {
+  int w = targetWeight > 0 ? targetWeight : sourceWeight;
+  if (w == 2) return (unsigned long)(totalEstimatedTime * TARGET_WEIGHT_FACTOR_2);
+  if (w == 3) return (unsigned long)(totalEstimatedTime * TARGET_WEIGHT_FACTOR_3);
+  return totalEstimatedTime;
 }
 
 // ------------------- Resume after power loss -------------------
@@ -425,14 +403,17 @@ void loadSettings() {
   fanSpeed = prefs.getUInt("fanSpeed", 60);
   fanAlwaysOn = prefs.getBool("fanAlways", false);
   targetWeight = prefs.getUInt("targetWeight", 0);
+  sourceWeight = constrain((int)prefs.getUInt("srcWeight", 3), 1, 3);
+  filamentSensorInverted = prefs.getBool("filInv", false);
+  bleEnabled = prefs.getBool("ble", false);
 
-  servoAngleR = (int)prefs.getUInt("servoR", 5);
-  servoAngleL = (int)prefs.getUInt("servoL", 175);
+  servoAngleR = (int)prefs.getUInt("servoR", GUIDE_ANGLE_MIN);
+  servoAngleL = (int)prefs.getUInt("servoL", GUIDE_ANGLE_MAX);
   servoStepMm = prefs.getFloat("servoStep", 1.75f);
   servoHomeIsR = prefs.getBool("servoHomeR", true);
 
-  servoAngleR = constrain(servoAngleR, 0, 180);
-  servoAngleL = constrain(servoAngleL, 0, 180);
+  servoAngleR = constrain(servoAngleR, GUIDE_ANGLE_MIN, GUIDE_ANGLE_MAX);
+  servoAngleL = constrain(servoAngleL, GUIDE_ANGLE_MIN, GUIDE_ANGLE_MAX);
   servoStepMm = constrain(servoStepMm, 0.05f, 20.0f);
 
   applySpeedTarget();
@@ -458,8 +439,27 @@ void reSanitizeDriver() {
 }
 
 // ------------------- BLE status/error/settings -------------------
+void linkSendConfig() {
+  char buf[400];
+  int n = snprintf(buf, sizeof(buf),
+    "{\"T\":\"C\",\"FW\":\"%s\",\"SPD\":%d,\"SRC\":%d,\"WGT\":%d,\"POW\":%d,\"TRQ\":%d,\"HS\":%d,\"DIR\":%d,\"DUR\":%lu,"
+    "\"SV_L\":%d,\"SV_R\":%d,\"STP\":%d,\"USE_FIL\":%d,\"FIL_INV\":%d,\"FIL_T\":%d,\"FAN_SPD\":%d,\"FAN_ALW\":%d,"
+    "\"LED\":%d,\"JIN\":%d,\"RES\":%d,\"BLE\":%d}\n",
+    WORKSTATION_VERSION, speedPercent, sourceWeight, targetWeight, motorStrength, highSpeedMode ? 0 : torqueLimit, highSpeedMode, motorDirection,
+    calibrationAt85Speed / 1000UL, servoAngleL, servoAngleR, (int)lroundf(servoStepMm * 100.0f), useFilamentSensor, filamentSensorInverted,
+    filamentLossMs, fanSpeed, fanAlwaysOn, ledBrightness, jingleStyle, resumeAfterPowerLoss, bleEnabled);
+  if (n > 0 && n < (int)sizeof(buf)) Serial2.write((const uint8_t*)buf, n);
+  linkConfigDue = false;
+}
+void linkSendStatus() {
+  char buf[120];
+  int n = snprintf(buf, sizeof(buf), "{\"T\":\"S\",\"ST\":\"%c\",\"P\":%d,\"R\":%d,\"F\":%d,\"C\":%d}\n",
+    currentState, (int)lastProgress, lastRemainingTime, filamentDetected, lastChipTemperature);
+  if (n > 0 && n < (int)sizeof(buf)) Serial2.write((const uint8_t*)buf, n);
+  linkStatusDue = false;
+}
+
 void sendStatus(bool forceSend = false) {
-  if (!deviceConnected || !pCharacteristic) return;
 
   float progVal = progress;
   int remVal = 0;
@@ -477,9 +477,7 @@ void sendStatus(bool forceSend = false) {
     } else {
       elapsed = 0;
     }
-    unsigned long effectiveTotal = totalEstimatedTime;
-    if (targetWeight == 2) effectiveTotal = (unsigned long)(totalEstimatedTime * TARGET_WEIGHT_FACTOR_2);
-    else if (targetWeight == 3) effectiveTotal = (unsigned long)(totalEstimatedTime * TARGET_WEIGHT_FACTOR_3);
+    unsigned long effectiveTotal = effectiveTotalMs();
 
     if (effectiveTotal == 0) {
       progVal = 0.0f;
@@ -492,6 +490,8 @@ void sendStatus(bool forceSend = false) {
       unsigned long remainingMs = effectiveTotal - elapsed;
       remVal = (int)(remainingMs / 1000UL);
     }
+    // Without a stop weight, only the runout sensor ends the job, so an estimate can't call it done
+    if (targetWeight == 0 && currentState != 'I' && progVal > 99.0f) progVal = 99.0f;
   }
   if (remHoldActive) {
     unsigned long nowMs = millis();
@@ -517,6 +517,19 @@ void sendStatus(bool forceSend = false) {
   }
   int chipTemp = (int)temperatureRead();
 
+  lastIsMotorRunning = isMotorRunning;
+  lastFilamentDetected = filamentDetected;
+  lastProgress = progVal;
+  lastChipTemperature = chipTemp;
+  lastRemainingTime = remVal;
+  lastSpeedPercent = speedPercent;
+
+  // Only the main task writes to the touchscreen, so lines can't mix. Other tasks leave a note for it
+  if (xTaskGetCurrentTaskHandle() == mainTaskHandle) linkSendStatus();
+  else linkStatusDue = true;
+
+  if (!deviceConnected || !pCharacteristic) return;
+
   StaticJsonDocument<640> doc;
   doc["STAT"] = String(currentState);
   doc["HAS_FIL"] = filamentDetected;
@@ -526,8 +539,8 @@ void sendStatus(bool forceSend = false) {
   doc["PROG"] = progVal;
   doc["REM"] = remVal;
   doc["TEMP"] = chipTemp;
-  doc["WIFI_SSID"] = wifiSSID.length() > 0 ? wifiSSID.c_str() : nullptr;
-  doc["WIFI_OK"] = WiFi.status() == WL_CONNECTED;
+  doc["WIFI_SSID"] = nullptr;
+  doc["WIFI_OK"] = false;
   doc["FW"] = FIRMWARE_VERSION;
   doc["OTA_OK"] = nullptr;
   doc["SPD"] = speedPercent;
@@ -548,13 +561,6 @@ void sendStatus(bool forceSend = false) {
   doc["SV_HOME"] = servoHomeIsR ? "R" : "L";
   doc["VAR"] = (boardVariant == 2) ? "PRO" : (boardVariant == 1) ? "STD"
                                                                  : "UNK";
-
-  lastIsMotorRunning = isMotorRunning;
-  lastFilamentDetected = filamentDetected;
-  lastProgress = progVal;
-  lastChipTemperature = chipTemp;
-  lastRemainingTime = remVal;
-  lastSpeedPercent = speedPercent;
 
   String jsonOut;
   serializeJson(doc, jsonOut);
@@ -591,8 +597,7 @@ void playStepperJingle() {
   digitalWrite(EN_PIN, LOW);
   digitalWrite(STEP_PIN, LOW);
   {
-    led.setPixelColor(0, led.Color(0, pwmValue, 0));
-    led.show();
+    barFill(0, pwmValue, 0);
   }
   switch (jingleStyle) {
     case 1:  // Simple
@@ -656,120 +661,13 @@ void playStepperJingle() {
 }
 
 // --------------------- BLE command handling -------------------------
-void sendOTAUpdate() {
-  if (otaInProgress) {
-    return;
-  }
-  isMotorRunning = false;
-  digitalWrite(STEP_PIN, LOW);
-  stepperStop();
-  digitalWrite(EN_PIN, HIGH);
-  currentState = 'U';
-  sendStatus(true);
-  xTaskCreate([](void*) {
-    const char* ota_url = "https://respooler.lts-design.com/Firmware/ESP32-WROOM-32_OTA.bin";
-    WiFiClientSecure client;
-    client.setInsecure();
-    HTTPClient http;
-
-    if (WiFi.status() != WL_CONNECTED || WiFi.localIP() == INADDR_NONE) {
-      currentState = 'I';
-      sendStatus(true);
-      vTaskDelete(NULL);
-    }
-
-    otaInProgress = true;
-    sendStatus(true);
-    if (otaLedPulseTaskHandle == nullptr) {
-      xTaskCreate(otaLedPulseTask, "OtaLedPulse", 1024, NULL, 2, &otaLedPulseTaskHandle);
-    }
-
-    http.begin(client, ota_url);
-    http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
-    int httpCode = http.GET();
-    bool otaSuccess = false;
-
-    if (httpCode == HTTP_CODE_OK) {
-      int contentLength = http.getSize();
-      if (Update.begin(contentLength)) {
-        WiFiClient* stream = http.getStreamPtr();
-        while (http.connected() && Update.writeStream(*stream) > 0) {
-          delay(1);
-        }
-        if (Update.end() && Update.isFinished()) {
-          otaSuccess = true;
-          if (deviceConnected && pCharacteristic) {
-            StaticJsonDocument<64> doc;
-            doc["OTA_OK"] = true;
-            delay(100);
-            sendStatus(true);
-            String jsonOut;
-            serializeJson(doc, jsonOut);
-            if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-            pCharacteristic->setValue(jsonOut.c_str());
-            pCharacteristic->notify();
-            if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-            NimBLEDevice::deinit(true);
-            delay(1000);
-          }
-          otaInProgress = false;
-          otaLedPulseTaskHandle = nullptr;
-          ESP.restart();
-        }
-      } else {
-        if (deviceConnected && pCharacteristic) {
-          StaticJsonDocument<64> doc;
-          doc["OTA_OK"] = false;
-          String jsonOut;
-          serializeJson(doc, jsonOut);
-          if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-          pCharacteristic->setValue(jsonOut.c_str());
-          pCharacteristic->notify();
-          if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-        }
-        otaInProgress = false;
-        otaLedPulseTaskHandle = nullptr;
-        currentState = 'I';
-        sendStatus(true);
-        vTaskDelete(NULL);
-      }
-    } else {
-      if (deviceConnected && pCharacteristic) {
-        StaticJsonDocument<64> doc;
-        doc["OTA_OK"] = false;
-        String jsonOut;
-        serializeJson(doc, jsonOut);
-        if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-        pCharacteristic->setValue(jsonOut.c_str());
-        pCharacteristic->notify();
-        if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-      }
-      otaInProgress = false;
-      otaLedPulseTaskHandle = nullptr;
-      currentState = 'I';
-      sendStatus(true);
-      vTaskDelete(NULL);
-    }
-    http.end();
-    if (!otaSuccess) {
-      if (deviceConnected && pCharacteristic) {
-        StaticJsonDocument<64> doc;
-        doc["OTA_OK"] = false;
-        String jsonOut;
-        serializeJson(doc, jsonOut);
-        if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-        pCharacteristic->setValue(jsonOut.c_str());
-        pCharacteristic->notify();
-        if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-      }
-    }
-    otaInProgress = false;
-    otaLedPulseTaskHandle = nullptr;
-    currentState = 'I';
-    sendStatus(true);
-    vTaskDelete(NULL);
-  },
-              "OTAUpdateTask", 8192, NULL, 1, NULL);
+// The original downloads the stock LTS firmware here, which would replace this one. Tell the app that it failed
+void refuseOTAUpdate() {
+  if (!deviceConnected || !pCharacteristic) return;
+  if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
+  pCharacteristic->setValue("{\"OTA_OK\":false}");
+  pCharacteristic->notify();
+  if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
 }
 
 void handleCommand(const std::string& cmd) {
@@ -785,9 +683,6 @@ void handleCommand(const std::string& cmd) {
         delayStartUntil = millis();
       }
     } else if (command == "STOP") {
-      if (otaInProgress) {
-        return;
-      }
       if (currentState == 'A') {
         remHoldActive = true;
         remHoldExpiry = millis() + 200;
@@ -853,22 +748,13 @@ void handleCommand(const std::string& cmd) {
         currentState = 'P';
         sendStatus(true);
       }
-    } else if (command == "WIFI_SCAN") {
-      if (wifiScanTaskHandle == nullptr) {
-        xTaskCreate(wifiScanTask, "WiFiScan", 4096, NULL, 1, &wifiScanTaskHandle);
-      }
     } else if (command == "OTA") {
-      if (!otaInProgress) {
-        sendOTAUpdate();
-      }
-    } else if (command == "WIFI_CONNECT") {
-      if (wifiSSID.length() > 0 && wifiPassword.length() > 0) {
-        WiFi.disconnect(true);
-        WiFi.begin(wifiSSID.c_str(), wifiPassword.c_str());
-        wifiConnectInProgress = true;
-        wifiConnectStartTime = millis();
-      }
+      refuseOTAUpdate();
     }
+  }
+  if (doc.containsKey("GET")) {
+    linkStatusDue = true;
+    linkConfigDue = true;
   }
 
   if (doc.containsKey("SET")) {
@@ -1050,7 +936,7 @@ void handleCommand(const std::string& cmd) {
       changed = true;
     }
     if (set.containsKey("SV_R")) {
-      int r = constrain((int)set["SV_R"], 0, 180);
+      int r = constrain((int)set["SV_R"], GUIDE_ANGLE_MIN, GUIDE_ANGLE_MAX);
       if (r != servoAngleR) {
         servoAngleR = r;
         prefs.begin("respooler", false);
@@ -1066,7 +952,7 @@ void handleCommand(const std::string& cmd) {
       }
     }
     if (set.containsKey("SV_L")) {
-      int l = constrain((int)set["SV_L"], 0, 180);
+      int l = constrain((int)set["SV_L"], GUIDE_ANGLE_MIN, GUIDE_ANGLE_MAX);
       if (l != servoAngleL) {
         servoAngleL = l;
         prefs.begin("respooler", false);
@@ -1113,7 +999,7 @@ void handleCommand(const std::string& cmd) {
       char c = (v && v[0]) ? v[0] : 0;
       if (c >= 'a' && c <= 'z') c = (char)(c - 32);
 
-      if (c == 'L' || c == 'R' || c == 'H') {
+      if (c == 'L' || c == 'R' || c == 'H' || c == 'C') {
         servoGotoSide = c;
         servoGotoActive = true;
         servoHomingToHome = false;
@@ -1125,18 +1011,31 @@ void handleCommand(const std::string& cmd) {
       servoHomingToHome = true;
       lastServoHomeStepTime = millis();
     }
-    if (set.containsKey("WIFI_SSID")) {
-      wifiSSID = set["WIFI_SSID"].as<String>();
+    if (set.containsKey("SRC")) {
+      sourceWeight = constrain((int)set["SRC"], 1, 3);
+      prefs.begin("respooler", false);
+      prefs.putUInt("srcWeight", (unsigned int)sourceWeight);
+      prefs.end();
       changed = true;
     }
-    if (set.containsKey("WIFI_PASS")) {
-      wifiPassword = set["WIFI_PASS"].as<String>();
+    // Not while winding: the motor would stop, or run on past the end of the filament
+    if (set.containsKey("FIL_INV") && !isMotorRunning) {
+      filamentSensorInverted = (int)set["FIL_INV"] != 0;
+      prefs.begin("respooler", false);
+      prefs.putBool("filInv", filamentSensorInverted);
+      prefs.end();
       changed = true;
     }
+    if (set.containsKey("BLE")) {
+      bleEnabled = (int)set["BLE"] != 0;
+      prefs.begin("respooler", false);
+      prefs.putBool("ble", bleEnabled);
+      prefs.end();
+      changed = true;
+    }
+    linkConfigDue = true;
     if (changed) {
       prefs.begin("respooler", false);
-      prefs.putString("ssid", wifiSSID);
-      prefs.putString("pwd", wifiPassword);
       prefs.putUChar("variant", boardVariant);
       prefs.end();
       sendStatus(true);
@@ -1156,7 +1055,7 @@ class MyServerCallbacks : public NimBLEServerCallbacks {
       sendStatus(true);
       vTaskDelete(NULL);
     },
-                "delayedSend", 2048, NULL, 1, NULL);
+                "delayedSend", 4096, NULL, 1, NULL);
   }
   void onDisconnect(NimBLEServer* pServer, NimBLEConnInfo&, int) override {
     deviceConnected = pServer->getConnectedCount() > 0;
@@ -1174,12 +1073,12 @@ class MyCharacteristicCallbacks : public NimBLECharacteristicCallbacks {
 
 // -------------------------- Setup --------------------------------
 void setup() {
+  mainTaskHandle = xTaskGetCurrentTaskHandle();
   // LEDC is not reset by a software restart, so do it here
   periph_module_reset(PERIPH_LEDC_MODULE);
   memset(ledcDuty, 0xFF, sizeof(ledcDuty));
 
   esp_bt_controller_mem_release(ESP_BT_MODE_CLASSIC_BT);
-  esp_coex_preference_set(ESP_COEX_PREFER_BT);
   pinMode(FILAMENT_PIN, INPUT_PULLUP);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(STEP_PIN, OUTPUT);
@@ -1277,6 +1176,11 @@ void setup() {
 
   Serial.begin(115200);
   TMCSerial.begin(115200, SERIAL_8N1, TMC_UART_RX, TMC_UART_TX);
+  Serial2.setRxBufferSize(1024);
+  Serial2.begin(LINK_BAUD, SERIAL_8N1, LINK_RX_PIN, LINK_TX_PIN);
+  gpio_pullup_en((gpio_num_t)LINK_RX_PIN);  // quiet while the touchscreen is off or unplugged
+  // A start button that is held or shorted at power-up must not start the motor
+  lastStableButtonState = digitalRead(BUTTON_PIN);
 
   driver.begin();
   driver.I_scale_analog(false);
@@ -1291,16 +1195,6 @@ void setup() {
   uint16_t cool = driver.COOLCONF();
   driver.COOLCONF(cool | (1 << 13));
 
-  prefs.begin("respooler", true);
-  wifiSSID = prefs.getString("ssid", "");
-  wifiPassword = prefs.getString("pwd", "");
-  prefs.end();
-  WiFi.mode(WIFI_STA);
-  WiFi.disconnect(true);
-
-  if (wifiSSID.length() > 0 && wifiPassword.length() > 0) {
-    WiFi.begin(wifiSSID.c_str(), wifiPassword.c_str());
-  }
   bleNotifyMutex = xSemaphoreCreateMutex();
   loadSettings();
   setMotorCurrent(motorStrength);
@@ -1310,33 +1204,35 @@ void setup() {
   guideServoTowardsL = servoHomeIsR;
   setServoAngle((int)lroundf(guideServoPos));
 
-  NimBLEDevice::init(BOARD_NAME);
-  NimBLEDevice::setPower(ESP_PWR_LVL_P6);
-  NimBLEDevice::setMTU(512);
-  NimBLEServer* pServer = NimBLEDevice::createServer();
-  pServer->setCallbacks(new MyServerCallbacks());
+  if (bleEnabled) {
+    NimBLEDevice::init(BOARD_NAME);
+    NimBLEDevice::setPower(ESP_PWR_LVL_P6);
+    NimBLEDevice::setMTU(512);
+    NimBLEServer* pServer = NimBLEDevice::createServer();
+    pServer->setCallbacks(new MyServerCallbacks());
 
-  NimBLEService* pService = pServer->createService(SERVICE_UUID);
-  pCharacteristic = pService->createCharacteristic(
-    CHARACTERISTIC_UUID, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::NOTIFY);
-  pCharacteristic->setCallbacks(new MyCharacteristicCallbacks());
-  pService->start();
+    NimBLEService* pService = pServer->createService(SERVICE_UUID);
+    pCharacteristic = pService->createCharacteristic(
+      CHARACTERISTIC_UUID, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::NOTIFY);
+    pCharacteristic->setCallbacks(new MyCharacteristicCallbacks());
+    pService->start();
 
-  NimBLEAdvertising* pAdvertising = NimBLEDevice::getAdvertising();
-  NimBLEAdvertisementData advData;
-  advData.setName(BOARD_NAME);
-  advData.addServiceUUID(SERVICE_UUID);
+    NimBLEAdvertising* pAdvertising = NimBLEDevice::getAdvertising();
+    NimBLEAdvertisementData advData;
+    advData.setName(BOARD_NAME);
+    advData.addServiceUUID(SERVICE_UUID);
 
-  std::string manufacturerData;
-  if (boardVariant == 2) {
-    manufacturerData = "\xFF\xFF\x02";
-  } else {
-    manufacturerData = "\xFF\xFF\x01";
+    std::string manufacturerData;
+    if (boardVariant == 2) {
+      manufacturerData = "\xFF\xFF\x02";
+    } else {
+      manufacturerData = "\xFF\xFF\x01";
+    }
+    advData.setManufacturerData(manufacturerData);
+
+    pAdvertising->setAdvertisementData(advData);
+    pAdvertising->start();
   }
-  advData.setManufacturerData(manufacturerData);
-
-  pAdvertising->setAdvertisementData(advData);
-  pAdvertising->start();
   setLedcDuty(FAN_CHANNEL, 0);
   setConnLed(150);
   currentState = 'I';
@@ -1347,42 +1243,11 @@ void setup() {
 void loop() {
   unsigned long now = millis();
   pollSerialCommands();
-
-  // ------------------ Wi-Fi connect async check -----------------
-  if (wifiConnectInProgress) {
-    if (WiFi.status() == WL_CONNECTED) {
-      wifiConnectInProgress = false;
-      if (deviceConnected && pCharacteristic) {
-        StaticJsonDocument<64> doc;
-        doc["WIFI_CONN_RESULT"] = true;
-        String jsonOut;
-        serializeJson(doc, jsonOut);
-        if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-        pCharacteristic->setValue(jsonOut.c_str());
-        pCharacteristic->notify();
-        if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-      }
-      prefs.begin("respooler", false);
-      prefs.putString("ssid", wifiSSID);
-      prefs.putString("pwd", wifiPassword);
-      prefs.end();
-    } else if (millis() - wifiConnectStartTime > 10000) {
-      wifiConnectInProgress = false;
-      if (deviceConnected && pCharacteristic) {
-        StaticJsonDocument<64> doc;
-        doc["WIFI_CONN_RESULT"] = false;
-        String jsonOut;
-        serializeJson(doc, jsonOut);
-        if (bleNotifyMutex) xSemaphoreTake(bleNotifyMutex, portMAX_DELAY);
-        pCharacteristic->setValue(jsonOut.c_str());
-        pCharacteristic->notify();
-        if (bleNotifyMutex) xSemaphoreGive(bleNotifyMutex);
-      }
-    }
-  }
+  if (linkStatusDue) linkSendStatus();
+  if (linkConfigDue) linkSendConfig();
 
   // ------------------ Filament sensor -----------------
-  bool rawFilamentPresent = digitalRead(FILAMENT_PIN) == LOW;
+  bool rawFilamentPresent = (digitalRead(FILAMENT_PIN) == LOW) != filamentSensorInverted;
   if (rawFilamentPresent) {
     filamentLostSince = 0;
     filamentDetected = true;
@@ -1416,66 +1281,26 @@ void loop() {
   }
 
   // ------------------ Motor/LED state -----------------
-  if (!otaInProgress) {
-    if (isMotorRunning) {
-      if (now - lastLedPulseTime > 5) {
-        lastLedPulseTime = now;
-        ledPulseValue += ledPulseDirection * 1;
-        if (ledPulseValue >= 255) {
-          ledPulseValue = 255;
-          ledPulseDirection = -1;
-        } else if (ledPulseValue <= 0) {
-          ledPulseValue = 0;
-          ledPulseDirection = 1;
-        }
-        uint16_t scaled16 = (uint16_t)ledPulseValue * (uint16_t)pwmValue;
-        uint8_t baseVal = scaled16 / 255;
-        uint8_t remainder = scaled16 % 255;
-        greenDitherAcc = (uint16_t)(greenDitherAcc + remainder);
-        if (greenDitherAcc >= 255) {
-          baseVal++;
-          greenDitherAcc -= 255;
-        }
-
-        led.setPixelColor(0, led.Color(0, baseVal, 0));
-        led.show();
+  if (isMotorRunning || currentState == 'P') {
+    if (now - lastLedPulseTime > 20) {
+      lastLedPulseTime = now;
+      ledPulseValue += ledPulseDirection * 5;
+      if (ledPulseValue >= 255) {
+        ledPulseValue = 255;
+        ledPulseDirection = -1;
+      } else if (ledPulseValue <= 0) {
+        ledPulseValue = 0;
+        ledPulseDirection = 1;
       }
-    } else if (currentState == 'P') {
-      if (now - lastLedPulseTime > 5) {
-        lastLedPulseTime = now;
-        ledPulseValue += ledPulseDirection * 1;
-        if (ledPulseValue >= 255) {
-          ledPulseValue = 255;
-          ledPulseDirection = -1;
-        } else if (ledPulseValue <= 0) {
-          ledPulseValue = 0;
-          ledPulseDirection = 1;
-        }
-        uint16_t scaled16 = (uint16_t)ledPulseValue * (uint16_t)pwmValue;
-        uint8_t baseVal = scaled16 / 255;
-        uint8_t remainder = scaled16 % 255;
-        greenDitherAcc = (uint16_t)(greenDitherAcc + remainder);
-        if (greenDitherAcc >= 255) {
-          baseVal++;
-          greenDitherAcc -= 255;
-        }
-        led.setPixelColor(0, led.Color(baseVal, baseVal / 2, 0));
-        led.show();
-      }
-    } else if (currentState == 'A') {
-      if (millis() - lastLedToggle > 400) {
-        lastLedToggle = now;
-        ledState = !ledState;
-        led.setPixelColor(0, ledState ? led.Color(pwmValue, 0, 0) : 0);
-        led.show();
-      }
-    } else if (useFilamentSensor && filamentDetected) {
-      led.setPixelColor(0, led.Color(0, pwmValue, 0));
-      led.show();
-    } else {
-      led.setPixelColor(0, led.Color(0, 0, pwmValue));
-      led.show();
+      barProgress(lastProgress, (uint8_t)ledPulseValue, currentState == 'P');
     }
+  } else if (now - lastLedToggle > 400) {
+    lastLedToggle = now;
+    ledState = !ledState;
+    if (currentState == 'A') barFill(ledState ? pwmValue : 0, 0, 0);
+    else if (currentState == 'D') barFill(0, pwmValue, 0);
+    else if (useFilamentSensor && filamentDetected) barFill(0, pwmValue / 4, 0);  // ready
+    else barFill(0, 0, pwmValue / 4);                                              // no filament
   }
 
   // ----------------- Torque Auto-Stop -----------------
@@ -1524,8 +1349,7 @@ void loop() {
             digitalWrite(STEP_PIN, LOW);
             delay(120);
             {
-              led.setPixelColor(0, led.Color(pwmValue, 0, 0));
-              led.show();
+              barFill(pwmValue, 0, 0);
             }
             for (int i = 0; i < 3; i++) {
               playTone(850, 250);
@@ -1634,10 +1458,6 @@ void loop() {
 
   // ------------ Motor start logic ----------------
   if (shouldStartMotorNow && now >= delayStartUntil) {
-    if (otaInProgress) {
-      shouldStartMotorNow = false;
-      return;
-    }
     if (isMotorRunning) {
       shouldStartMotorNow = false;
     } else if (!useFilamentSensor || filamentDetected) {
@@ -1689,15 +1509,11 @@ void loop() {
           buttonLongPressHandled = false;
           buttonAwaitingDecision = true;
         } else if (useFilamentSensor && !filamentDetected) {
-          if (!otaInProgress) {
-            for (int i = 0; i < 5; i++) {
-              led.setPixelColor(0, led.Color(0, 0, pwmValue));
-              led.show();
-              delay(100);
-              led.setPixelColor(0, 0);
-              led.show();
-              delay(100);
-            }
+          for (int i = 0; i < 5; i++) {
+            barFill(0, 0, pwmValue);
+            delay(100);
+            barFill(0, 0, 0);
+            delay(100);
           }
         } else {
           shouldStartMotorNow = true;
@@ -1777,11 +1593,12 @@ void loop() {
   }
 
   // ------------- Connection LED animation ------------------
-  if (!otaInProgress) {
+  // On the ESP32 board itself: steady with the touchscreen or the app connected, pulsing without
+  {
     static int connLedPulse = 0;
     static int connLedDir = 2;
 
-    if (!deviceConnected) {
+    if (!deviceConnected && !(linkSeen && now - lastLinkRx < LINK_TIMEOUT_MS)) {
       if (now - lastConnLedTime > 25) {
         lastConnLedTime = now;
         connLedPulse += connLedDir;
@@ -1806,7 +1623,7 @@ void loop() {
   }
 
   // ----------- Restart BLE advertising if disconnected --------------
-  if (!deviceConnected && !NimBLEDevice::getAdvertising()->isAdvertising()) {
+  if (pCharacteristic && !deviceConnected && !NimBLEDevice::getAdvertising()->isAdvertising()) {
     NimBLEDevice::startAdvertising();
   }
 
@@ -1835,7 +1652,7 @@ void loop() {
 
         float stepsPerSec = (float)stepFreqFromIntervalUs(stepIntervalMicros);
         motorStepAcc += stepsPerSec * ((float)dtMs / 1000.0f);
-        float stepsPerSpoolRev = (200.0f * (float)MICROSTEPPING) * (52.0f / 18.0f);
+        float stepsPerSpoolRev = (200.0f * (float)MICROSTEPPING) * (SPOOL_PULLEY_TEETH / MOTOR_PULLEY_TEETH);
 
         while (motorStepAcc >= stepsPerSpoolRev) {
           motorStepAcc -= stepsPerSpoolRev;
@@ -1892,6 +1709,7 @@ void loop() {
       float target;
       if (servoGotoSide == 'L') target = (float)servoAngleL;
       else if (servoGotoSide == 'R') target = (float)servoAngleR;
+      else if (servoGotoSide == 'C') target = (GUIDE_ANGLE_MIN + GUIDE_ANGLE_MAX) / 2.0f;  // middle, for fitting the guide
       else if (servoGotoSide == 'H') target = (float)(servoHomeIsR ? servoAngleR : servoAngleL);
       else {
         servoGotoActive = false;

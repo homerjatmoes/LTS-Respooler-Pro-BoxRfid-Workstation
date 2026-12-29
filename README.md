@@ -18,12 +18,12 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 | Part | State |
 |---|---|
 | Printed parts in [`print/`](print/) | Designed, not test-printed |
-| Respooler firmware changes | Not started: [`firmware/respooler/`](firmware/respooler/) is the original |
-| Touchscreen firmware changes | Not started: [`firmware/touchscreen/`](firmware/touchscreen/) is the original |
+| [Firmware](firmware/README.md) for both ESP32 boards | Written and compiled, tested on a PC only |
 
 - [Parts list](docs/parts.md)
 - [Wiring diagrams](docs/wiring.md), or [all sheets as a PDF](docs/wiring-and-layout.pdf)
 - [Perfboard layout](docs/board.md)
+- [Firmware, flashing and first start](firmware/README.md)
 - [Print guide](print/README.md)
 - [Stock LTS parts you still need](LTS-Respooler-Pro-needed-files/README.md)
 
@@ -31,8 +31,8 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 
 | Part | From | License |
 |---|---|---|
-| Respooler design, the parts in `print/` made for it, `LTS-Respooler-Pro-needed-files` (unmodified), and `firmware/respooler` | [LTS Design, Lukas Tuchscherer](https://github.com/LukasT03/LTS-Respooler), commit `bff4044` | [MIT](licenses/LTS-Respooler-MIT.txt) |
-| `firmware/touchscreen` | [BoxRFID-Touch by TinkerBarn](https://github.com/TinkerBarn/BoxRFID-Touch), through the [hex picker version](https://github.com/homerjatmoes/BoxRFID-Touch-Qidi-HEX-Picker), commit `71904d4` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Respooler design, the parts in `print/` made for it, `LTS-Respooler-Pro-needed-files` (unmodified), and `firmware/respooler` (changed) | [LTS Design, Lukas Tuchscherer](https://github.com/LukasT03/LTS-Respooler), commit `bff4044` | [MIT](licenses/LTS-Respooler-MIT.txt) |
+| `firmware/touchscreen` (changed) and `firmware/build-linux.py` | [BoxRFID-Touch by TinkerBarn](https://github.com/TinkerBarn/BoxRFID-Touch), through the [hex picker version](https://github.com/homerjatmoes/BoxRFID-Touch-Qidi-HEX-Picker), commit `71904d4` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 Each part keeps the license of the project it comes from, and changes to it are shared under that same license.
 The touchscreen firmware is non-commercial and share-alike. This project is not made or supported by LTS Design or TinkerBarn.

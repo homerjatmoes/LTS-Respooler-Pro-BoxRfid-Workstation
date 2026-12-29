@@ -66,4 +66,4 @@ The screw spacing (20.0 mm) comes from a mount made for this sensor. The rest wa
 | Nipple diameter and length | 7 mm, 4 mm |
 | Depth of the step beside the filament hole | 7.1 mm |
 
-When you set the end stops in the app, keep the guide within 29.5 mm of the center on each side, so it doesn't touch the frame.
+The guide touches the frame a little past 29.5 mm from the center. The [firmware here](../firmware/README.md) stops it at 29.3 mm, as long as you fit its gear with the guide centered.
