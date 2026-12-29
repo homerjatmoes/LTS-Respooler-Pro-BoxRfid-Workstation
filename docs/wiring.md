@@ -47,8 +47,9 @@ Other makers order these pins differently, so go by the names on your board.
 |---|---|
 | M1A, M1B | One motor coil |
 | M2A, M2B | The other motor coil |
-| VM, and the GND next to it | 12 V, with the 100 uF capacitor |
-| VIO, and the GND next to it | 3V3 |
+| VM | 12 V, with the 100 uF capacitor from here to the GND beside it |
+| VIO | 3V3 |
+| GND (both pins) | Ground |
 
 The small trimmer isn't used, because the firmware sets the motor current.
 
