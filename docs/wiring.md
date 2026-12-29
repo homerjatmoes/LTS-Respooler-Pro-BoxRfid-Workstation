@@ -7,6 +7,11 @@
 
 Set the PD board to 12 V before connecting anything: **S1 on, S2 off, S3 on**. Check the voltage with a meter.
 
+The round **power switch** goes in the 12 V plus wire. The PD board's GND goes straight to the perfboard.
+
+1. PD board 12 V plus to one switch terminal
+2. The other terminal to everything in this table
+
 | 12 V goes to | Which powers |
 |---|---|
 | TMC2209 VM | Motor. 100 uF, 25 V from VM to GND, close to the driver |
@@ -16,6 +21,7 @@ Set the PD board to 12 V before connecting anything: **S1 on, S2 off, S3 on**. C
 
 Keep the three 5 V outputs apart. Check each one for about 5 V before connecting it.
 Unplug the PD power before you connect USB to flash either ESP32.
+The switch does not cut everything: the PD board stays live while its cable is plugged in, and a computer's USB cable can power either ESP32. Unplug all of them before working on the wiring.
 
 ## ESP32
 
@@ -29,7 +35,7 @@ Unplug the PD power before you connect USB to flash either ESP32.
 | D22 | The same UART point, through 1 kohm |
 | D26 | Servo signal, through 330 ohm |
 | D19 | LED stick IN, through 330 ohm |
-| D25 | Button, other side to GND |
+| D25 | Start/pause rocker (momentary), other side to GND |
 | D33 | Runout sensor signal. Its power goes to 3V3, **not 5 V**, and its ground to GND |
 | D32 | MOSFET gate through 1 kohm, with 10 kohm from gate to GND |
 

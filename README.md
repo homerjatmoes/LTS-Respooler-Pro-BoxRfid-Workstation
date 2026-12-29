@@ -13,7 +13,7 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 - A lift-off holder for small spools (118 mm, up to 140 mm) that feeds standard spools below
 - 20/58-tooth pulleys for a common HTD 3M, 420 mm, 6 mm wide belt
 - A lid for a standard 30 x 30 x 10 mm fan
-- A base with an 8-LED progress bar
+- A front console with the touchscreen, the tag reader, an 8-LED progress bar, a start/pause rocker and a power switch
 
 | Part | State |
 |---|---|

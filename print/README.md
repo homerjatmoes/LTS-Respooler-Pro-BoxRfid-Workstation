@@ -4,22 +4,35 @@ PETG. Only the case needs supports. None of these have been test-printed.
 
 | File | Replaces | Notes |
 |---|---|---|
-| `spool-holder-plate-1.3mf` | - | Small-spool holder. Delete the "Module tray" in the slicer: the perfboard replaces it. Use a brim on the axle |
-| `spool-holder-plate-2.3mf` | - | The second crossbar |
 | `motor-pulley-20t.3mf` | Motor Pulley | Print this first and test the belt fit |
 | `spool-pulley-58t.3mf` | Pulley Spool | |
 | `fan-lid.3mf` | Electronics Case Lid | The fan blows down into the case. Screws no longer than M3x16 |
 | `usb-c-case.3mf` | Electronics Case ESP32 | Supports on the build plate only, so none fill the port openings |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
-| `switch-plate.3mf` | - | Holds the 12 x 12 x 10 mm button switch. Print it first and test the legs |
-| `panel-button.3mf` | Control Panel Button | For a 7 mm round plunger |
-| `control-panel.3mf` | Control Panel | No LED window. The stock Control Panel Plate isn't needed |
+| `blank-panel.3mf` | Control Panel | Closes the old button opening |
+| `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
+| `console-tray.3mf` | - | Screws to the front of the base |
+| `console-front.3mf` | - | Sloping face down. Measure your parts first, see below |
+| `reader-clip.3mf` | - | Holds the PN532 |
+| `light-bar-cover.3mf` | - | Clear PETG |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
-| `light-base.3mf` | Base | 255 x 132 mm |
-| `light-bar-diffuser.3mf` | - | Clear PETG, face down |
-| `motor-base-wire-hole.3mf` | Motor Base | The stock part plus a 4.6 mm hole |
+| `all-parts-plate-1.3mf`, `-2`, `-3` | - | Every part above, plus the small-spool holder (2 sides, 2 crossbars, axle, cone nuts). Use a brim on the axle. Take the clear cover off plate 2 and print it separately |
 
 The other parts are the stock Respooler Pro prints.
+
+## Console: measure your parts first
+
+| Measure | Assumed |
+|---|---|
+| Touchscreen: board to the front of the glass | 4 mm |
+| Touchscreen: how far the picture sits off the board's center | 2.8 mm |
+| PN532: board size | 42.7 x 40.4 x 1.6 mm |
+| PN532: solder sticking out on the tag side | 1.2 mm at most |
+| Momentary rocker: panel hole | 28 x 11 mm |
+| Round power switch: panel hole | 19 mm, with a 2 mm notch |
+
+Test tag reading before closing the console, and plug in the touchscreen's cables before screwing it down.
+Don't lift the machine by the console: three screws hold it to the edge of the base.
 
 ## Filament guide: measure your sensor first
 

@@ -15,7 +15,9 @@
 | WS2812B-8 LED stick, 54 x 10 mm | 1 | |
 | 5 V fan, 30 x 30 x 10 mm | 1 | 24 mm hole spacing |
 | Clear inline filament runout sensor, 30.8 x 29.7 x 14.5 mm, 3-wire | 1 | Power it from 3.3 V. Its signal must go low with filament present |
-| Tactile switch, 12 x 12 mm, 10 mm tall, 4 pins | 1 | Momentary. Use two diagonally opposite legs |
+| Rocker switch, **momentary**, 2-pin, 28 x 11 mm panel hole | 1 | Start/pause. Normally open. 5.8 mm blades |
+| Round rocker switch, **on-off**, 2-pin, 19 mm panel hole with notch | 1 | Power. At least 5 A. 4.8 mm blades |
+| Wire, 18-20 AWG | about 1 m | 12 V, to and from the power switch |
 | IRLZ44N logic-level MOSFET | 1 | Fan |
 | 1N5819 diode | 1 | Fan |
 | Resistors | 6 | 2 x 330 ohm, 2 x 1 kohm, 2 x 10 kohm |
@@ -37,4 +39,6 @@
 | M3x6, M3x10, M3x16 socket head screws | 20, 40, 10 | Pack sizes from the Pro's parts list. The fan takes 4 of the M3x16 and the holder 4 of the M3x10 |
 | M3x20 socket head screws | 2 | Runout sensor |
 | M3 nuts | 24 | 4 for the fan |
-| M2x8 socket head screws | 4 | 2 for the switch plate, 2 for the diffuser |
+| M2x8 socket head screws | 2 | Light bar cover |
+| Console screws | - | M3x16 x 3 (tray to base), M3x10 x 4 (sides), M3x6 x 5 (4 screen, 1 reader clip), on top of the packs above |
+| Small cable ties | 2 | Buck 3, wires |
