@@ -25,13 +25,13 @@ A filament respooler and an RFID tag station in one unit, run from a single USB-
 - [Perfboard layout](docs/board.md)
 - [Firmware, flashing and first start](firmware/README.md)
 - [Print guide](print/README.md)
-- [Stock LTS parts you still need](LTS-Respooler-Pro-needed-files/README.md)
+- [Stock LTS parts you still need](print/LTS-Respooler-Pro-needed-files/README.md)
 
 ## Credits and licenses
 
 | Part | From | License |
 |---|---|---|
-| Respooler design, the parts in `print/` made for it, `LTS-Respooler-Pro-needed-files` (unmodified), and `firmware/respooler` (changed) | [LTS Design, Lukas Tuchscherer](https://github.com/LukasT03/LTS-Respooler), commit `bff4044` | [MIT](licenses/LTS-Respooler-MIT.txt) |
+| Respooler design, the parts in `print/` made for it, `print/LTS-Respooler-Pro-needed-files` (unmodified), and `firmware/respooler` (changed) | [LTS Design, Lukas Tuchscherer](https://github.com/LukasT03/LTS-Respooler), commit `bff4044` | [MIT](licenses/LTS-Respooler-MIT.txt) |
 | `firmware/touchscreen` (changed) and `firmware/build-linux.py` | [BoxRFID-Touch by TinkerBarn](https://github.com/TinkerBarn/BoxRFID-Touch), through the [hex picker version](https://github.com/homerjatmoes/BoxRFID-Touch-Qidi-HEX-Picker), commit `71904d4` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 Each part keeps the license of the project it comes from, and changes to it are shared under that same license.

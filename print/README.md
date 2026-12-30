@@ -29,7 +29,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `holder-cone-nut.3mf` | - | **Print 2** |
 | `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1 and 2: orange and black (1 has the case, with supports). 3: black and white. 4 and 5: one color. 6: clear |
 
-The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS-Respooler-Pro-needed-files/).
+The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/).
 
 [`step/`](step/) has an editable STEP file of each part, with the same name. Parts with lettering or artwork have a second one for their artwork or lettering. If you change one, export it again for printing.
 

@@ -27,7 +27,7 @@ PLA, 0.2 mm layers, 2 walls, 15% infill, supports on.
 
 ## Stock parts you don't need
 
-| Stock part | Use this from [`print/`](../print/) |
+| Stock part | Use this from [`print/`](../) |
 |---|---|
 | Base | `plain-base` |
 | Electronics Case (all versions) | `usb-c-case` |
