@@ -59,6 +59,8 @@ Don't lift the machine by the console: three screws hold it to the edge of the b
 
 ## Filament guide: measure your sensor first
 
+Print the [sensor fit test](fit-test/README.md#sensor) before the whole guide.
+
 The screw spacing (20.0 mm) comes from a mount made for this sensor. The rest was scaled from pictures.
 
 | Measure | Assumed |
