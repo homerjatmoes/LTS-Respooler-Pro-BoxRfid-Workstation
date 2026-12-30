@@ -2,12 +2,15 @@
 
 PETG. Only the case needs supports. None of these have been test-printed.
 
+Lettering and logos are a second color, level with the surface and 0.6 mm deep. That face goes on the build plate, with 0.2 mm layers including the first and a 0.4 mm nozzle.
+Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black parts have white. Print the clear diffuser on its own.
+
 | File | Replaces | Notes |
 |---|---|---|
 | `motor-pulley-20t.3mf` | Motor Pulley | Print this first and test the belt fit |
-| `spool-pulley-58t.3mf` | Pulley Spool | |
+| `spool-pulley-58t.3mf` | Pulley Spool | Orange with black lettering. Outer face down |
 | `fan-lid.3mf` | Electronics Case Lid | The fan blows down into the case. Screws no longer than M3x16 |
-| `usb-c-case.3mf` | Electronics Case ESP32 | Supports on the build plate only, so none fill the port openings |
+| `usb-c-case.3mf` | Electronics Case ESP32 | Orange with black port labels. Stands on the port wall, 101 mm tall: supports on, and add a brim |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `blank-panel.3mf` | Control Panel | Closes the old button opening |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
@@ -16,19 +19,19 @@ PETG. Only the case needs supports. None of these have been test-printed.
 | `console-front-one-color.3mf` | - | The same part with the artwork engraved 0.6 mm. Print one or the other |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
-| `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side; the cut corner shows which way it goes |
-| `front-panel-one-color.3mf`, `power-nameplate-one-color.3mf` | - | The same parts with engraved lettering. Print one or the other |
+| `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
+| `front-panel-`, `power-nameplate-`, `usb-c-case-` and `spool-pulley-58t-one-color.3mf` | - | The same parts with engraved lettering. Print one or the other |
 | `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
 | `holder-crossbar.3mf` | - | **Print 2** |
 | `holder-axle.3mf` | - | Print 1, with a brim |
 | `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf` to `-7` | - | Every part above in the right quantity. Plate 2 has the two-color console front, plate 4 the panel and nameplate, plate 7 the clear diffuser |
+| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1 and 2: orange and black (1 has the case, with supports). 3: black and white. 4 and 5: one color. 6: clear |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](../LTS-Respooler-Pro-needed-files/).
 
-[`step/`](step/) has an editable STEP file of each part, with the same name. The console front, front panel and nameplate each have a second one for their artwork or lettering. If you change one, export it again for printing.
+[`step/`](step/) has an editable STEP file of each part, with the same name. Parts with lettering or artwork have a second one for their artwork or lettering. If you change one, export it again for printing.
 
 ## Console: measure your parts first
 
