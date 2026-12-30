@@ -32,7 +32,7 @@ PLA, 0.2 mm layers, 2 walls, 15% infill, supports on.
 | Base | `plain-base` |
 | Electronics Case (all versions) | `usb-c-case` |
 | Electronics Case Lid | `fan-lid` |
-| Control Panel (all versions), its Plate and Button | `blank-panel`, and the console |
+| Control Panel (all versions), its Plate and Button | `fan-lid`, and the console |
 | Filament Guide, Filament Switch Stopper | `filament-guide` |
 | Motor Pulley | `motor-pulley-20t` |
 | Pulley Spool | `spool-pulley-58t` |

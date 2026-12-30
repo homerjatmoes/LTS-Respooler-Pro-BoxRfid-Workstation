@@ -1,6 +1,6 @@
 # Print guide
 
-PETG. Only the case needs supports. None of these have been test-printed.
+PETG. No supports. Every file here slices in OrcaSlicer 2.3.1 with its QIDI Q2 profile, but none have been test-printed.
 
 Lettering and logos are a second color, level with the surface and 0.6 mm deep. That face goes on the build plate, with 0.2 mm layers including the first and a 0.4 mm nozzle.
 Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black parts have white. Print the clear diffuser on its own.
@@ -9,10 +9,10 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 |---|---|---|
 | `motor-pulley-20t.3mf` | Motor Pulley | Print this first and test the belt fit |
 | `spool-pulley-58t.3mf` | Pulley Spool | Orange with black lettering. Outer face down |
-| `fan-lid.3mf` | Electronics Case Lid | The fan blows down into the case. Screws no longer than M3x16 |
-| `usb-c-case.3mf` | Electronics Case ESP32 | Orange with black port labels. Stands on the port wall, 101 mm tall: supports on, and add a brim |
+| `fan-lid.3mf` | Electronics Case Lid, Control Panel | One flat piece, outside face down. Takes six of the lid screws, one more than stock. The fan blows down into the case. Fan screws no longer than M3x16 |
+| `usb-c-case.3mf` | Electronics Case ESP32 | One color, upright. Flat top, without the slope for the old control panel |
+| `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
-| `blank-panel.3mf` | Control Panel | Closes the old button opening |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
@@ -26,7 +26,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `holder-crossbar.3mf` | - | **Print 2** |
 | `holder-axle.3mf` | - | Print 1, with a brim |
 | `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1 and 2: orange and black (1 has the case, with supports). 3: black and white. 4 and 5: one color. 6: clear |
+| `all-parts-plate-1.3mf` to `-8` | - | Every part above in the right quantity. 1: pulley and holder, orange and black. 2: console front, orange and black. 3: case, lid, filament guide, small parts. 4: console tray. 5: front panel and nameplates, black and white. 6: axle, crossbars, clip. 7: base. 8: diffuser, clear |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/).
 

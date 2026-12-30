@@ -36,7 +36,7 @@
 | MR63ZZ bearing, 2.5 mm wide | 8 | Filament guide |
 | HTD 3M belt, 420 mm, 140 teeth, 6 mm wide | 1 | |
 | PTFE tube, 4 mm outside | about 200 mm | The upper piece is 40 mm |
-| M3x6, M3x10, M3x16 socket head screws | 20, 40, 10 | Pack sizes from the Pro's parts list. The fan takes 4 of the M3x16 and the holder 4 of the M3x10 |
+| M3x6, M3x10, M3x16 socket head screws | 20, 40, 10 | Pack sizes from the Pro's parts list. The fan takes 4 of the M3x16, the holder 4 of the M3x10, and the case lid one more screw than stock |
 | M3x20 socket head screws | 2 | Runout sensor |
 | M3 nuts | 24 | 4 for the fan |
 | Console screws | - | M3x16 x 3 (tray to base), M3x10 x 4 (sides), M3x6 x 5 (4 screen, 1 reader clip), on top of the packs above |
