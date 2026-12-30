@@ -31,6 +31,8 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/).
 
+[`stl/`](stl/) has an STL of each new part to preview on GitHub.
+
 [`step/`](step/) has an editable STEP file of each part, with the same name. Parts with lettering or artwork have a second one for their artwork or lettering. If you change one, export it again for printing.
 
 ## Console: measure your parts first
