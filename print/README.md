@@ -20,7 +20,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
 | `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
 | [`one-color/`](one-color/) | - | Spares with **engraved** lettering, for printing without a color change |
-| `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows |
+| `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows. The file sets one wall and 100% monotonic infill, for an even glow with no wall lines in the windows |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
 | `holder-crossbar.3mf` | - | **Print 2** |
