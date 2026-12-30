@@ -8,7 +8,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | File | Replaces | Notes |
 |---|---|---|
 | `motor-pulley-20t.3mf` | Motor Pulley | Print this first and test the belt fit |
-| `spool-pulley-58t.3mf` | Pulley Spool | Orange with black lettering. Outer face down |
+| `spool-pulley-58t.3mf` | Pulley Spool | One color. Outer face down |
 | `fan-lid.3mf` | Electronics Case Lid, Control Panel | One flat piece, outside face down. Takes six of the lid screws, one more than stock. The fan blows down into the case. Fan screws no longer than M3x16 |
 | `usb-c-case.3mf` | Electronics Case ESP32 | One color, upright. Flat top, without the slope for the old control panel |
 | `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
@@ -26,7 +26,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `holder-crossbar.3mf` | - | **Print 2** |
 | `holder-axle.3mf` | - | Print 1, with a brim |
 | `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf` to `-8` | - | Every part above in the right quantity. 1: pulley and holder, orange and black. 2: console front, orange and black. 3: case, lid, filament guide, small parts. 4: console tray. 5: front panel and nameplates, black and white. 6: axle, crossbars, clip. 7: base. 8: diffuser, clear |
+| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1: console front, orange and black. 2: front panel and nameplates, black and white. 3: case, lid, console tray, filament guide, small parts. 4: holder, axle, large pulley, reader clip; add a brim for the axle. 5: base. 6: diffuser, clear |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/).
 
