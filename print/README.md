@@ -16,11 +16,10 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
-| `console-front-one-color.3mf` | - | The same part with the artwork engraved 0.6 mm. Print one or the other |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
 | `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
-| `front-panel-`, `power-nameplate-`, `usb-c-case-` and `spool-pulley-58t-one-color.3mf` | - | The same parts with engraved lettering. Print one or the other |
+| [`one-color/`](one-color/) | - | Spares with **engraved** lettering, for printing without a color change |
 | `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
