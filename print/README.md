@@ -28,7 +28,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `holder-cone-nut.3mf` | - | **Print 2** |
 | `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1: console front, orange and black. 2: front panel and nameplates, black and white. 3: case, lid, console tray, filament guide, small parts. 4: holder, axle, large pulley, reader clip; add a brim for the axle. 5: base. 6: diffuser, clear |
 
-The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/).
+The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/), with four ready-made plates.
 
 [`stl/`](stl/) has an STL of each new part to preview on GitHub.
 

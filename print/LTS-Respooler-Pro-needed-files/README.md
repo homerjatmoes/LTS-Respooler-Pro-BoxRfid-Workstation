@@ -1,6 +1,6 @@
 # Stock LTS Respooler Pro parts this build still needs
 
-Unmodified copies from [LTS-Respooler](https://github.com/LukasT03/LTS-Respooler), `3D Files/STLs Pro`, commit `bff4044`.
+The STL files are unmodified copies from [LTS-Respooler](https://github.com/LukasT03/LTS-Respooler), `3D Files/STLs Pro`, commit `bff4044`.
 Designed by LTS Design, Lukas Tuchscherer. [MIT license](LICENSE).
 
 | File | Print |
@@ -21,9 +21,26 @@ Designed by LTS Design, Lukas Tuchscherer. [MIT license](LICENSE).
 
 Quantities come from the designer's own print profile. The feet aren't in it, so theirs come from the recesses under the base.
 
-The STL files sit where they go in the machine, so lay each one flat in the slicer. The designer's
-[print profile](https://github.com/LukasT03/LTS-Respooler/tree/main/Print%20Profiles) has them already arranged:
-PLA, 0.2 mm layers, 2 walls, 15% infill, supports on.
+## Ready-made plates
+
+Every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each plate prints in one filament.
+
+| File | Parts | About |
+|---|---|---|
+| `stock-parts-plate-1.3mf` | Frame L, braces, tension pulleys | 103 g, 3 h |
+| `stock-parts-plate-2.3mf` | Frame R, gear rack | 126 g, 3.5 h |
+| `stock-parts-plate-3.3mf` | Rollers, rods, spool hub, motor base, tensioner, gear, small parts | 172 g, 5.5 h |
+| `stock-parts-plate-4.3mf` | Three feet, in TPU | 15 g, 0.5 h |
+
+![Plate layouts](stock-parts-plates.png)
+
+- The shapes, orientations, 2 walls, 15% infill and the one painted support (Frame R) are the designer's. The plates add a 5 mm brim to the two rods and the spool shaft, which are tall and thin.
+- Keep the layout as it opens: Arrange can move the small parts out of the frames. OrcaSlicer may say they are too close. That only matters when printing by object, so print by layer.
+- Pick your printer and filament in the slicer. Plate 4 needs a TPU profile. Weights and times are OrcaSlicer 2.3.1 estimates with PETG on a Q2.
+- The two long feet are the same part. Flip one over for the other side.
+
+The STL files sit where they go in the machine, so lay each one flat if you print it by itself. The designer's
+[print profile](https://github.com/LukasT03/LTS-Respooler/tree/main/Print%20Profiles) is for a 256 x 256 mm bed and PLA.
 
 ## Stock parts you don't need
 
