@@ -1,6 +1,6 @@
 # Print guide
 
-PETG. No supports. Every file here slices in OrcaSlicer 2.3.1 with its QIDI Q2 profile, but none have been test-printed.
+PETG. No supports. Every file here slices in OrcaSlicer 2.3.1 with its QIDI Q2 profile, but most have not been test-printed. The console front printed well in PETG except for one rough edge, which the breakaway version is for.
 
 Lettering and logos are a second color, level with the surface and 0.6 mm deep. That face goes on the build plate, with 0.2 mm layers including the first and a 0.4 mm nozzle.
 Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black parts have white. Print the clear diffuser on its own.
@@ -16,6 +16,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
+| `console-front-breakaway.3mf` | - | The same console front with snap-out supports, for PETG that curls at the edge beside the USB opening. Red and black artwork: 1 orange, 2 black, 4 red. [How to use it](#console-front-with-breakaway-supports) |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
 | `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
@@ -33,6 +34,18 @@ The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Re
 [`stl/`](stl/) has an STL of each new part to preview on GitHub.
 
 [`step/`](step/) has an editable STEP file of each part, with the same name. Parts with lettering or artwork have a second one for their artwork or lettering. If you change one, export it again for printing.
+
+## Console front with breakaway supports
+
+![The three snap-out pieces](console-front-breakaway.png)
+
+The short piece of wall beside the USB opening gets all its passes in about a second, so it stays soft and can curl. This version adds:
+
+- A wedge under the leaning edge, held by eight small tabs, and a plug in the USB opening and in the switch hole, held by five each
+- A slow zone (`Slow corner`) that gives that wall about four times as long to cool
+
+Turn automatic supports **off**. In the filament's cooling settings, set the overhang fan threshold to 25% or lower and the overhang fan to 100%.
+Cut the wedge's tabs from the top down, push the plugs out, and file the nubs flush. Don't file the groove the front panel slides in.
 
 ## Console: measure your parts first
 
