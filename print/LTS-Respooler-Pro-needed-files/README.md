@@ -23,7 +23,7 @@ Quantities come from the designer's own print profile. The feet aren't in it, so
 
 ## Ready-made plates
 
-Every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each plate prints in one filament.
+Every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each plate prints in one filament. Plates 1 to 3 are set to filament 3, white; for another color, change the filament of the parts in the slicer.
 
 | File | Parts | About |
 |---|---|---|
