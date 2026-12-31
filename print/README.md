@@ -1,6 +1,6 @@
 # Print guide
 
-PETG. No supports. Every file here slices in OrcaSlicer 2.3.1 with its QIDI Q2 profile, but most have not been test-printed. The console front printed well in PETG except for one rough edge, which the breakaway version is for.
+PETG. No supports. Every file here slices in OrcaSlicer 2.3.1 with its QIDI Q2 profile, but most have not been test-printed. The breakaway version of the console front has been printed in PETG: the edges came out clean, and the wedges and switch plug worked. The first USB plug came loose, so this one is held more firmly and hasn't been printed yet.
 
 Lettering and logos are a second color, level with the surface and 0.6 mm deep. That face goes on the build plate, with 0.2 mm layers including the first and a 0.4 mm nozzle.
 Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black parts have white. Print the clear diffuser on its own.
@@ -41,7 +41,7 @@ The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Re
 
 The short piece of wall beside the USB opening gets all its passes in about a second, so it stays soft and can curl. This version adds:
 
-- A wedge under the leaning edge on each side, held by eight small tabs, and a plug in the USB opening and in the switch hole, held by five each
+- A wedge under the leaning edge on each side, held by eight small tabs, a plug in the switch hole, held by five, and a plug in the USB opening, held by five feet and six side tabs
 - A slow zone (`Slow corner`) that gives that wall about four times as long to cool
 
 Turn automatic supports **off**. In the filament's cooling settings, set the overhang fan threshold to 25% or lower and the overhang fan to 100%.
