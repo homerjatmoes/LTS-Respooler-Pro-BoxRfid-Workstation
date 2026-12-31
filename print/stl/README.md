@@ -7,3 +7,5 @@ GitHub shows STL files in 3D, but not 3MF. These are the same parts as the 3MF f
 ![The machine in color](parts-in-color.png)
 
 The parts lie the way they print, so turn a lettered one over to see its face. `stl-fit-test-` files are the fit test pieces.
+
+`stl-usb-c-case.stl` is the electronics case with USB-C power, and `stl-usb-c-case-breakaway.stl` is the same case with its snap-out supports.

@@ -10,7 +10,8 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `motor-pulley-20t.3mf` | Motor Pulley | Print this first and test the belt fit |
 | `spool-pulley-58t.3mf` | Pulley Spool | One color. Outer face down |
 | `fan-lid.3mf` | Electronics Case Lid, Control Panel | One flat piece, outside face down. Takes six of the lid screws, one more than stock. The fan blows down into the case. Fan screws no longer than M3x16 |
-| `usb-c-case.3mf` | Electronics Case ESP32 | One color, upright. Flat top, without the slope for the old control panel |
+| `usb-c-case.3mf` | Electronics Case ESP32 | Electronics case with USB-C power. One color, upright. Flat top, without the slope for the old control panel |
+| `usb-c-case-breakaway.3mf` | Electronics Case ESP32 | The same case with snap-out supports in the openings and a tie across its open end. [How to use it](#electronics-case-with-breakaway-supports) |
 | `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
@@ -46,6 +47,20 @@ The short piece of wall beside the USB opening gets all its passes in about a se
 
 Turn automatic supports **off**. In the filament's cooling settings, set the overhang fan threshold to 25% or lower and the overhang fan to 100%.
 Cut each wedge's tabs from the top down, push the plugs out, and file the nubs flush. Don't file the groove the front panel slides in.
+
+## Electronics case with breakaway supports
+
+![The six snap-out pieces](usb-c-case-breakaway.png)
+
+Not printed yet. Turn automatic supports **off**. The pieces touch the case only at small tabs:
+
+- **End tie** across the open end, 14 tabs. It keeps the two walls parallel while the case prints and cools
+- **Back window plug**, 13 tabs, and **wire plug** in the front, 9 tabs. Push them out
+- **USB-C plugs**, one piece for both ports, 5 tabs. It comes out **inward**: push from the outside
+- **Two recess fillers**, one for each nameplate, 6 tabs each. Snip the feet and pry them out from the outside
+
+Let the case cool fully before you cut the end tie. File the nubs in the nameplate recesses flat, so the plates sit level.
+The case on `all-parts-plate-3.3mf` is the plain one.
 
 ## Console: measure your parts first
 
