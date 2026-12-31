@@ -16,6 +16,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
+| `console-tray-breakaway.3mf` | - | The same tray with a snap-out plug in the wire opening. [Picture](console-tray-breakaway.png) |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
 | `console-front-breakaway.3mf` | - | The same console front with snap-out supports, for PETG that curls at the edge beside the USB opening. Red and black artwork: 1 orange, 2 black, 4 red. [How to use it](#console-front-with-breakaway-supports) |
 | `reader-clip.3mf` | - | Holds the PN532 |
@@ -61,6 +62,13 @@ Not printed yet. Turn automatic supports **off**. The pieces touch the case only
 
 Let the case cool fully before you cut the end tie. File the nubs in the nameplate recesses flat, so the plates sit level.
 The case on `all-parts-plate-3.3mf` is the plain one.
+
+## Console tray with a breakaway plug
+
+![The snap-out plug](console-tray-breakaway.png)
+
+Not printed yet. Turn automatic supports **off**. The plug fills the 18 x 12 mm wire opening in the back wall, held by three feet and six side tabs. Snip the feet, then push it out.
+The screw holes, cable-tie holes and cable-tie gaps are 4 mm wide or less, so they need no support.
 
 ## Console: measure your parts first
 
