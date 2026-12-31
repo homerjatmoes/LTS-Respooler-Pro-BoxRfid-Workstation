@@ -16,7 +16,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `plain-base.3mf` | Base | No lettering. 249 x 132 mm |
 | `console-tray.3mf` | - | Screws to the front of the base |
-| `case-lid-tray-plate.3mf` | - | The electronics case and console tray with their breakaway supports, plus the fan lid, on one plate. Orange, about 122 g and 4 h 30 min in PETG on a Q2 |
+| `case-lid-tray-plate.3mf` | - | The electronics case and console tray with their breakaway supports, plus the fan lid, reader clip and power board spacer, on one plate. Orange, about 122 g and 4 h 32 min in PETG on a Q2 |
 | `console-tray-breakaway.3mf` | - | The same tray with a snap-out plug in the wire opening. [Picture](console-tray-breakaway.png) |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
 | `console-front-breakaway.3mf` | - | The same console front with snap-out supports, for PETG that curls at the edge beside the USB opening. Red and black artwork: 1 orange, 2 black, 4 red. [How to use it](#console-front-with-breakaway-supports) |
