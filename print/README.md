@@ -37,15 +37,15 @@ The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Re
 
 ## Console front with breakaway supports
 
-![The three snap-out pieces](console-front-breakaway.png)
+![The four snap-out pieces](console-front-breakaway.png)
 
 The short piece of wall beside the USB opening gets all its passes in about a second, so it stays soft and can curl. This version adds:
 
-- A wedge under the leaning edge, held by eight small tabs, and a plug in the USB opening and in the switch hole, held by five each
+- A wedge under the leaning edge on each side, held by eight small tabs, and a plug in the USB opening and in the switch hole, held by five each
 - A slow zone (`Slow corner`) that gives that wall about four times as long to cool
 
 Turn automatic supports **off**. In the filament's cooling settings, set the overhang fan threshold to 25% or lower and the overhang fan to 100%.
-Cut the wedge's tabs from the top down, push the plugs out, and file the nubs flush. Don't file the groove the front panel slides in.
+Cut each wedge's tabs from the top down, push the plugs out, and file the nubs flush. Don't file the groove the front panel slides in.
 
 ## Console: measure your parts first
 
