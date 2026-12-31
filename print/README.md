@@ -54,7 +54,7 @@ Cut each wedge's tabs from the top down, push the plugs out, and file the nubs f
 
 Not printed yet. Turn automatic supports **off**. The pieces touch the case only at small tabs:
 
-- **End tie** across the open end, 14 tabs. It keeps the two walls parallel while the case prints and cools
+- **End tie**, a solid panel across the open end, 14 tabs. It keeps the two walls parallel while the case prints and cools
 - **Back window plug**, 13 tabs, and **wire plug** in the front, 9 tabs. Push them out
 - **USB-C plugs**, one piece for both ports, 5 tabs. It comes out **inward**: push from the outside
 - **Two recess fillers**, one for each nameplate, 6 tabs each. Snip the feet and pry them out from the outside
