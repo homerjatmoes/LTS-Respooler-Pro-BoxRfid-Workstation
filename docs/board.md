@@ -15,6 +15,20 @@ Lay it with the 7 cm side running left to right.
 
 The ESP32 board sits 1 mm in from the left edge, so only its port sticks out.
 
+### With the printed template
+
+![Template and backing plate](../print/perfboard-template.png)
+
+[`perfboard-template.3mf`](../print/perfboard-template.3mf) prints a template and a backing plate, in PLA. Not tried yet. Their outline is the finished size of the board.
+
+1. Lay the template on the board, lettering up. Count the board's first column of holes on the left as column 1, and its first row at the front as row 1.
+2. Push 2.54 mm header pins through the template into the board: **row 2, holes 9 to 12** at the front, and **column 2, holes 8 to 11** on the USB side. The other two groups then line up by themselves: row 17, and column 20 on the right.
+3. Clamp it with the backing plate underneath, flat side to the board. Drill one 3.2 mm hole, put an M3x16 screw and nut through all three layers, then drill the opposite corner and bolt it. Drill and bolt the last two.
+4. Mark around the template. Saw 1 mm outside it, then file flush to both plates.
+5. Check the board on the Motor Base's standoffs before you solder.
+
+Drill slowly, since heat softens PLA. Sawing and filing fiberglass makes harmful dust: wear a mask, and keep the work damp.
+
 ## Positions
 
 | Part | Position |

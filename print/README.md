@@ -20,6 +20,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `console-tray-breakaway.3mf` | - | The same tray with a snap-out plug in the wire opening. [Picture](console-tray-breakaway.png) |
 | `console-front.3mf` | - | Two colors: console in filament 1, RFID artwork in filament 2. Sloping face down, no supports, 0.2 mm layers including the first. Measure your parts first, see below |
 | `console-front-breakaway.3mf` | - | The same console front with snap-out supports, for PETG that curls at the edge beside the USB opening. Red and black artwork: 1 orange, 2 black, 4 red. [How to use it](#console-front-with-breakaway-supports) |
+| `perfboard-template.3mf` | - | Tool, not part of the machine: a drilling and cutting template for the perfboard, with a backing plate. PLA. [How to use it](../docs/board.md#with-the-printed-template) |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
 | `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
