@@ -32,9 +32,11 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
 | `holder-crossbar.3mf` | - | **Print 2** |
-| `holder-axle.3mf` | - | Print 1, with a brim |
-| `holder-cone-nut.3mf` | - | **Print 2** |
-| `all-parts-plate-1.3mf` to `-6` | - | Every part above in the right quantity. 1: console front, orange and black. 2: front panel and nameplates, black and white. 3: case, lid, console tray, filament guide, small parts. 4: holder, axle, large pulley, reader clip; add a brim for the axle. 5: base. 6: diffuser, clear |
+| `holder-axle-and-cones-plate.3mf` | - | The axle, its white plug and both cones on one plate: 2 black, 3 white, 4 red. About 60 g, 3 h 15 min. [How it goes together](#spool-axle-and-cones) |
+| `holder-axle.3mf` | - | The axle with its red dot, and the white plug. The file sets the brims |
+| `holder-cone-right.3mf` | - | Right cone, red arrows, left-hand thread |
+| `holder-cone-left.3mf` | - | Left cone, white arrows, right-hand thread |
+| `all-parts-plate-1.3mf` to `-6` | - | The other parts in the right quantity; the axle and cones have their own plate. 1: console front, orange and black. 2: front panel and nameplates, black and white. 3: case, lid, console tray, filament guide, small parts. 4: holder sides and crossbars, large pulley, reader clip. 5: base. 6: diffuser, clear |
 
 The stock parts you still need are in [`LTS-Respooler-Pro-needed-files/`](LTS-Respooler-Pro-needed-files/), with four ready-made plates.
 
@@ -87,6 +89,23 @@ Not printed yet. The base mat follows the base's outline, 0.5 mm in from the edg
 - **To fit it,** look through the openings and center the screw recesses in them, then glue it. Use an adhesive that suits both TPU and PETG, and keep it out of the screw recesses. Either face can go up.
 - It also fits a base printed with the old foot recesses. Glue only the flat areas around them.
 - **The console mat** is 1.4 mm thick, not 2 mm, because the console's underside is 0.6 mm lower than the base's. It sits 7 mm in from the console's edges. Glue it on centered, with the machine upside down.
+
+## Spool axle and cones
+
+![Axle and cones](holder-axle-and-cones.png)
+
+Not printed yet. Try `fit-test/axle-thread.3mf` first. The thread is 16 mm across with a 5 mm pitch and 45 degree sides, so it prints upright without supports.
+
+| Side, seen from the front | Color | Thread | Spins and tightens, seen from that side |
+|---|---|---|---|
+| Right | Red | Left-hand | Counterclockwise |
+| Left | White | Right-hand | Clockwise |
+
+1. Press the white plug into the pocket in the axle's end with a drop of glue, white face out.
+2. Put the red cone on the end with the red dot, and the white cone on the end with the white dot, with the spool between them. Turn each cone the way its arrows point to tighten it.
+3. Set the axle in the holder with **red on the right**. Load the spool so the filament comes off the top toward the front, and the spool turns the way the arrows point.
+
+The axle drags a little in its slots, which should tighten both cones as the spool turns. Turned the other way, it would loosen both.
 
 ## Console: measure your parts first
 

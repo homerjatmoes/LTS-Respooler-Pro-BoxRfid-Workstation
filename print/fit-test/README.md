@@ -16,6 +16,7 @@ Use the same printer, nozzle, filament and settings as for the real parts.
 | `power.3mf` | Round power switch's hole and notch, the nameplate's recess, and a slice of the RFID artwork |
 | `sensor.3mf` | Runout sensor on the filament guide: both screw holes, the nipple's pocket, and the filament's path. Takes two M3x20 screws and a bit of 4 mm PTFE tube |
 | `plate.3mf` | The nameplate |
+| `axle-thread.3mf` | The spool axle's thread: a short piece of axle and a nut, both in filament 2. About 10 g on its own. It tries the right-hand thread; the left-hand one has the same sizes |
 
 | Fit | Now |
 |---|---|
