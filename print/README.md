@@ -32,8 +32,8 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
 | `holder-side.3mf` | - | Small-spool holder. **Print 2** |
 | `holder-crossbar.3mf` | - | **Print 2** |
-| `holder-axle-and-cones-plate.3mf` | - | The axle, its white plug and both cones on one plate: 2 black, 3 white, 4 red. About 60 g, 3 h 15 min. [How it goes together](#spool-axle-and-cones) |
-| `holder-axle.3mf` | - | The axle with its red dot, and the white plug. The file sets the brims |
+| `holder-axle.3mf` | - | The axle with its red dot and a snap-off brace, and the white plug. 2 black, 3 white, 4 red. About 36 g, 2 h 30 min. [How it goes together](#spool-axle-and-cones) |
+| `holder-cones-plate.3mf` | - | Both cones on one plate. Same filaments. About 44 g, 1 h 40 min |
 | `holder-cone-right.3mf` | - | Right cone, red arrows, left-hand thread |
 | `holder-cone-left.3mf` | - | Left cone, white arrows, right-hand thread |
 | `all-parts-plate-1.3mf` to `-6` | - | The other parts in the right quantity; the axle and cones have their own plate. 1: console front, orange and black. 2: front panel and nameplates, black and white. 3: case, lid, console tray, filament guide, small parts. 4: holder sides and crossbars, large pulley, reader clip. 5: base. 6: diffuser, clear |
@@ -100,6 +100,18 @@ Not printed yet. Try `fit-test/axle-thread.3mf` first. The thread is 16 mm acros
 |---|---|---|---|
 | Right | Red | Left-hand | Counterclockwise |
 | Left | White | Right-hand | Clockwise |
+
+### Take the brace off the axle
+
+![The brace around the axle](holder-axle-brace.png)
+
+The axle prints upright, so two half shells with fins (blue) steady its lower half. They touch it only at 16 small tabs, all on smooth areas and none in the thread. Turn automatic supports **off**.
+
+1. Let it cool, then peel off the one-layer foot.
+2. Cut the tabs through the two slits with a thin blade. They sit just inside the slits, near the bottom and at the middle of the axle.
+3. Pull the halves apart, one to each side, and file the nubs flush.
+
+### Put it together
 
 1. Press the white plug into the pocket in the axle's end with a drop of glue, white face out.
 2. Put the red cone on the end with the red dot, and the white cone on the end with the white dot, with the spool between them. Turn each cone the way its arrows point to tighten it.
