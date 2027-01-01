@@ -34,7 +34,10 @@ Every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each p
 
 ![Plate layouts](stock-parts-plates.png)
 
+**Motor Base by itself:** `motor-base.3mf` prints it alone in filament 3 (about 20 g, 1 h 10 min), and `motor-base.step` is the same part from the designer's full model. The perfboard mounts on its four standoffs.
+
 - The shapes, orientations, 2 walls, 15% infill and the one painted support (Frame R) are the designer's. The plates add a 5 mm brim to the two rods and the spool shaft, which are tall and thin.
+- Automatic supports are off in the files, apart from the painted spots on Frame R.
 - Keep the layout as it opens: Arrange can move the small parts out of the frames. OrcaSlicer may say they are too close. That only matters when printing by object, so print by layer.
 - Pick your printer and filament in the slicer. Plate 4 needs a TPU profile. Weights and times are OrcaSlicer 2.3.1 estimates with PETG on a Q2.
 - The two long feet are the same part. Flip one over for the other side.
