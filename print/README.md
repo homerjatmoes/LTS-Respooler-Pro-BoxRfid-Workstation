@@ -15,7 +15,9 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `plain-base.3mf` | Base | No lettering, and a flat underside with no foot recesses, so it needs no supports. 249 x 132 mm |
-| `base-mat-tpu.3mf` | TPU Foot 1, TPU Foot 2 | One 2 mm TPU mat under the whole base, in place of the three feet. About 44 g. [How to fit it](#tpu-base-mat) |
+| `base-mat-tpu.3mf` | TPU Foot 1, TPU Foot 2 | One 2 mm TPU mat under the whole base, in place of the three feet. About 44 g. [How to fit it](#tpu-base-mat-and-console-mat) |
+| `console-mat-tpu.3mf` | - | A 1.4 mm TPU mat for under the console, about 8 g. With the base mat on, both stand at the same height |
+| `tpu-mats-plate.3mf` | - | Both TPU mats on one plate |
 | `console-tray.3mf` | - | Screws to the front of the base |
 | `case-lid-tray-plate.3mf` | - | The electronics case and console tray with their breakaway supports, plus the fan lid, reader clip and power board spacer, on one plate. Orange, about 122 g and 4 h 32 min in PETG on a Q2 |
 | `console-tray-breakaway.3mf` | - | The same tray with a snap-out plug in the wire opening. [Picture](console-tray-breakaway.png) |
@@ -75,15 +77,16 @@ The case on `all-parts-plate-3.3mf` is the plain one.
 Not printed yet. Turn automatic supports **off**. The plug fills the 18 x 12 mm wire opening in the back wall, held by three feet and six side tabs. Snip the feet, then push it out.
 The screw holes, cable-tie holes and cable-tie gaps are 4 mm wide or less, so they need no support.
 
-## TPU base mat
+## TPU base mat and console mat
 
-![The mat under the base](base-mat-tpu.png)
+![Both mats, from below](base-mat-tpu.png)
 
-Not printed yet. It follows the base's outline, 0.5 mm in from the edge, with the same center opening. Print it flat in TPU, without supports.
+Not printed yet. The base mat follows the base's outline, 0.5 mm in from the edge, with the same center opening. Print it flat in TPU, without supports.
 
 - **Screws stay within reach.** Every opening is 9 mm wide over a 5.7 mm screw recess. The paired frame screws share one slot, and the two near the front edge have U-shaped notches, so there are no thin strips.
 - **To fit it,** look through the openings and center the screw recesses in them, then glue it. Use an adhesive that suits both TPU and PETG, and keep it out of the screw recesses. Either face can go up.
 - It also fits a base printed with the old foot recesses. Glue only the flat areas around them.
+- **The console mat** is 1.4 mm thick, not 2 mm, because the console's underside is 0.6 mm lower than the base's. It sits 7 mm in from the console's edges. Glue it on centered, with the machine upside down.
 
 ## Console: measure your parts first
 
