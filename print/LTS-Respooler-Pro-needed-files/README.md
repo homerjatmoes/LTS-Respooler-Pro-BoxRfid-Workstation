@@ -23,18 +23,19 @@ Quantities come from the designer's own print profile. The feet aren't in it, so
 
 ## Ready-made plates
 
-Every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each plate prints in one filament. Plates 1 to 3 are set to filament 3, white; for another color, change the filament of the parts in the slicer.
+Together these hold every part above in the right quantity, for a 270 x 270 mm bed (QIDI Q2). Each plate prints in one filament. Plates 1 to 3 are set to filament 3, white; for another color, change the filament of the parts in the slicer.
 
 | File | Parts | About |
 |---|---|---|
 | `stock-parts-plate-1.3mf` | Frame L, braces, tension pulleys | 103 g, 3 h |
 | `stock-parts-plate-2.3mf` | Frame R, gear rack | 126 g, 3.5 h |
-| `stock-parts-plate-3.3mf` | Rollers, rods, spool hub, motor base, tensioner, gear, small parts | 172 g, 5.5 h |
+| `stock-parts-plate-3.3mf` | Rollers, rods, spool hub, tensioner, gear, small parts | 150 g, 5.5 h |
+| `motor-base.3mf` | Motor Base, set to filament 1, orange | 20 g, 1 h |
 | `stock-parts-plate-4.3mf` | Three feet, in TPU | 15 g, 0.5 h |
 
 ![Plate layouts](stock-parts-plates.png)
 
-**Motor Base by itself:** `motor-base.3mf` prints it alone in filament 3 (about 20 g, 1 h 10 min), and `motor-base.step` is the same part from the designer's full model. The perfboard mounts on its four standoffs.
+**Motor Base:** it has its own file, to go with the orange parts around it. `motor-base.step` is the same part from the designer's full model. The perfboard mounts on its four standoffs.
 
 - The shapes, orientations, 2 walls, 15% infill and the one painted support (Frame R) are the designer's. The plates add a 5 mm brim to the two rods and the spool shaft, which are tall and thin.
 - Automatic supports are off in the files, apart from the painted spots on Frame R.
