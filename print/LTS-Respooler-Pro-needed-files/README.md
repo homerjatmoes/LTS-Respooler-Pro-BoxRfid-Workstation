@@ -16,10 +16,8 @@ Designed by LTS Design, Lukas Tuchscherer. [MIT license](LICENSE).
 | Tension Holder, Tension Pulley 1, Tension Pulley 2, Tension Washer | 1 each |
 | Gear Filament Guide, Gear Rack | 1 each |
 | Cable Clip | 1 |
-| TPU Foot 1 | 2, in TPU |
-| TPU Foot 2 | 1, in TPU |
 
-Quantities come from the designer's own print profile. The feet aren't in it, so theirs come from the recesses under the base.
+Quantities come from the designer's own print profile. 
 
 ## Ready-made plates
 
@@ -31,7 +29,7 @@ Together these hold every part above in the right quantity, for a 270 x 270 mm b
 | `stock-parts-plate-2.3mf` | Frame R, gear rack | 126 g, 3.5 h |
 | `stock-parts-plate-3.3mf` | Rollers, rods, spool hub, tensioner, gear, small parts | 150 g, 5.5 h |
 | `motor-base.3mf` | Motor Base, set to filament 1, orange | 20 g, 1 h |
-| `stock-parts-plate-4.3mf` | Three feet, in TPU | 15 g, 0.5 h |
+| `stock-parts-plate-4.3mf` | Not needed with the TPU base mat. The three stock feet in TPU, for a base with foot recesses | 15 g, 0.5 h |
 
 ![Plate layouts](stock-parts-plates.png)
 
@@ -51,6 +49,7 @@ The STL files sit where they go in the machine, so lay each one flat if you prin
 | Stock part | Use this from [`print/`](../) |
 |---|---|
 | Base | `plain-base` |
+| TPU Foot 1, TPU Foot 2 | `base-mat-tpu` |
 | Electronics Case (all versions) | `usb-c-case` |
 | Electronics Case Lid | `fan-lid` |
 | Control Panel (all versions), its Plate and Button | `fan-lid`, and the console |
