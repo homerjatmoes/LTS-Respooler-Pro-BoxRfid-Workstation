@@ -12,7 +12,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `fan-lid.3mf` | Electronics Case Lid, Control Panel | One flat piece, outside face down. Takes six of the lid screws, one more than stock. The fan blows down into the case. Fan screws no longer than M3x16 |
 | `usb-c-case.3mf` | Electronics Case ESP32 | Electronics case with USB-C power. One color, upright. Flat top, without the slope for the old control panel |
 | `usb-c-case-breakaway.3mf` | Electronics Case ESP32 | The same case with snap-out supports in the openings and a tie across its open end. [How to use it](#electronics-case-with-breakaway-supports) |
-| `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
+| `flash-nameplate.3mf`, `port-power-nameplate.3mf` | - | They read Flash and Power. Black with white lettering. Glue into the recesses beside the USB-C ports. Their cut corners differ, so each fits only its own recess |
 | `port-spacer.3mf` | - | Under the port end of the USB-C power board, with double-sided tape |
 | `plain-base.3mf` | Base | No lettering, and a flat underside with no foot recesses, so it needs no supports. 249 x 132 mm |
 | `base-mat-tpu.3mf` | TPU Foot 1, TPU Foot 2 | One 2 mm TPU mat under the whole base, in place of the three feet. About 44 g. [How to fit it](#tpu-base-mat-and-console-mat) |
@@ -26,7 +26,7 @@ Load **1 orange, 2 black, 3 white**. Orange parts have black lettering, black pa
 | `perfboard-template.3mf` | - | Tool, not part of the machine: a drilling and cutting template for the perfboard, with a backing plate. PLA. [How to use it](../docs/board.md#with-the-printed-template) |
 | `reader-clip.3mf` | - | Holds the PN532 |
 | `front-panel.3mf` | - | Black (filament 2) with white lettering (filament 3). Face down, no supports, 0.2 mm layers including the first |
-| `power-nameplate.3mf` | - | Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
+| `power-nameplate.3mf` | - | Reads **On\\Off**, for the main switch. Same colors. Glues into the recess on the left side and ends up level with it; the cut corner shows which way it goes |
 | [`one-color/`](one-color/) | - | Spares with **engraved** lettering, for printing without a color change |
 | `clear-diffuser.3mf` | - | Clear PETG. Goes behind the LED windows. The file sets one wall and 100% monotonic infill, for an even glow with no wall lines in the windows |
 | `filament-guide.3mf` | Filament Guide, Filament Switch Stopper | Carries the clear runout sensor. Measure the sensor first, see below |
