@@ -33,7 +33,7 @@ The ESP32 board sits 1 mm in from the left edge, so only its port sticks out.
 1. Set the power board to 12 V and test it first. The ESP32 covers its switches later.
 2. Put insulating tape under the modules, because the perfboard has pads on top.
 3. Trim everything underneath to 3 mm or less.
-4. Fit three M3x6 screws. **Leave out the back-left one**: its head would touch the power board.
+4. Set the board on the four standoffs of the stock **Motor Base** (on `stock-parts-plate-3`). The big base has none. Fit three M3x6 screws. **Leave out the back-left one**: its head would touch the power board.
 5. Put the back-right screw in before you plug in the ESP32.
 6. Lower the case straight down over both ports.
 7. Connect only one port at a time.
